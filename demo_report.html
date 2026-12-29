@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talep yönlendirme karşılaştırması</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #17212b;
+  --soft: #55616d;
+  --line: #d9dfe5;
+  --page: #eef1f4;
+  --sheet: #ffffff;
+  --marker: #ffe48a;
+  --good: #0aac23;
+  --human: #fbb315;
+  --wrong: #dc3c3d;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.55 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+main { max-width: 1120px; margin: 0 auto; padding: 48px 24px 72px; }
+h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 14px; max-width: 21ch; text-wrap: balance; }
+h2 { font-size: 24px; line-height: 1.25; letter-spacing: -0.01em; margin: 0 0 6px; }
+p { margin: 0; }
+section { margin-top: 56px; }
+.lead { font-size: 18px; color: var(--soft); max-width: 62ch; }
+.hint { color: var(--soft); max-width: 68ch; margin-bottom: 20px; }
+
+.scores { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-top: 32px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.score { background: var(--sheet); padding: 24px 28px; }
+.score b { display: block; font-size: 64px; line-height: 1; letter-spacing: -0.04em; font-weight: 650; }
+.score b small { font-size: 24px; letter-spacing: 0; font-weight: 400; color: var(--soft); }
+.score span { display: block; font-weight: 600; margin-bottom: 10px; }
+.score em { display: block; font-style: normal; color: var(--soft); margin-top: 10px; }
+
+.board { background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; padding: 24px 28px; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-bottom: 20px; font-size: 14px; }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.grid { display: grid; grid-template-columns: 150px 1fr 1fr; gap: 18px 28px; align-items: center; }
+.grid .head { font-weight: 600; }
+.grid .kind { font-size: 14px; line-height: 1.35; }
+.grid .kind b { display: block; font-size: 15px; }
+.grid .kind span { color: var(--soft); }
+.cells { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.cells strong { margin-left: 8px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mark { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 24px; height: 24px; border-radius: 5px; font-size: 14px; font-weight: 700; line-height: 1; text-decoration: none; }
+.mark.good { background: var(--good); color: #fff; }
+.mark.human { background: var(--human); color: #0b0b0b; }
+.mark.wrong { background: var(--wrong); color: #fff; }
+a.mark:hover, a.mark:focus-visible { outline: 3px solid var(--ink); outline-offset: 1px; }
+
+.case { background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; margin-top: 16px; overflow: hidden; }
+.ticket { padding: 22px 28px; border-bottom: 1px solid var(--line); }
+.ticket h3 { margin: 0 0 4px; font-size: 19px; }
+.ticket p { max-width: 75ch; }
+.ticket mark, td mark { background: var(--marker); color: inherit; border-radius: 3px; padding: 0 3px; }
+.answers { display: grid; grid-template-columns: 1fr 1fr; }
+.answer { padding: 18px 28px 22px; }
+.answer + .answer { border-left: 1px solid var(--line); }
+.answer h4 { margin: 0 0 6px; font-size: 14px; font-weight: 600; color: var(--soft); }
+.decision { display: flex; align-items: center; gap: 10px; font-weight: 650; margin-top: 10px; }
+
+.ways { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; }
+.way { background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; padding: 22px 28px; }
+.way h3 { margin: 0 0 8px; font-size: 18px; }
+.way ol { margin: 0; padding-left: 20px; }
+.way li + li { margin-top: 6px; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.filters button { font: inherit; font-size: 14px; padding: 7px 14px; border: 1px solid #b7c0c9; border-radius: 6px; background: var(--sheet); color: var(--ink); cursor: pointer; }
+.filters button:hover { border-color: var(--ink); }
+.filters button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.filters button:focus-visible { outline: 3px solid #5b9bd5; outline-offset: 2px; }
+.scroll { overflow-x: auto; background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; }
+table { width: 100%; min-width: 860px; border-collapse: collapse; font-size: 15px; }
+th { text-align: left; font-size: 14px; background: #f6f8fa; }
+th, td { padding: 14px 16px; vertical-align: top; border-bottom: 1px solid var(--line); }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:target td { background: #eaf3fc; }
+td:first-child { color: var(--soft); font-variant-numeric: tabular-nums; }
+td p { color: var(--soft); margin-top: 3px; }
+td .decision { margin: 0; }
+td:nth-child(2) { width: 34%; }
+td:nth-child(3) { white-space: nowrap; }
+
+.limits { border-left: 4px solid var(--ink); padding-left: 24px; }
+.limits ul { margin: 12px 0 0; padding-left: 20px; max-width: 72ch; }
+.limits li + li { margin-top: 8px; }
+
+@media (max-width: 760px) {
+  main { padding: 28px 16px 48px; }
+  section { margin-top: 40px; }
+  .scores, .ways, .answers, .grid { grid-template-columns: 1fr; }
+  .grid .head { display: none; }
+  .grid { gap: 10px; }
+  .grid .kind { margin-top: 12px; }
+  .cells[data-name]::before { content: attr(data-name); flex-basis: 100%; font-size: 14px; color: var(--soft); }
+  .answer + .answer { border-left: 0; border-top: 1px solid var(--line); }
+  .score b { font-size: 48px; }
+}
+@media print {
+  body { background: #fff; }
+  main { max-width: none; padding: 0; }
+  .filters { display: none; }
+  .case, .way, tr { break-inside: avoid; }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Talebi okuyan yapay zekâ, kelime arayan bottan daha iyi yönlendirdi</h1>
+<p class="lead">Aynı 48 deneme talebini iki yönteme de verdik. Doğru karar, talebi doğru kişiye göndermek ya da ne istendiği belli değilse insana bırakmak demek.</p>
+<div class="scores">
+<div class="score"><span>Kelime eşleştirme</span><b>27 <small>/ 48 doğru</small></b><em>19 talepte karar veremedi, 2 talebi yanlış kişiye gönderdi</em></div>
+<div class="score"><span>Yapay zekâ (Gemma)</span><b>48 <small>/ 48 doğru</small></b><em>Yanlış giden talep yok, belirsiz olanları insana bıraktı</em></div>
+</div>
+</header>
+
+<section>
+<h2>Fark, sorun başka kelimelerle anlatılınca açılıyor</h2>
+<p class="hint">Her kare bir talep. Üstüne tıklayınca aşağıdaki listede o talebe gider.</p>
+<div class="board">
+<div class="legend">
+<span><i class="mark good">✓</i> Doğru karar</span>
+<span><i class="mark human">–</i> Karar veremedi, insana kaldı</span>
+<span><i class="mark wrong">✕</i> Yanlış kişiye gitti</span>
+</div>
+<div class="grid">
+<div class="head">Talep türü</div><div class="head">Kelime eşleştirme</div><div class="head">Yapay zekâ</div>
+<div class="kind"><b>Açık anlatım</b><span>Sorunun adı yazılmış</span></div>
+<div class="cells" data-name="Kelime eşleştirme"><a class="mark human" href="#talep-1" title="1. Şifre sıfırlama talebi: insana kaldı" aria-label="1. Şifre sıfırlama talebi: insana kaldı">–</a><a class="mark good" href="#talep-2" title="2. Hesap kilidinin kaldırılması: doğru" aria-label="2. Hesap kilidinin kaldırılması: doğru">✓</a><a class="mark good" href="#talep-3" title="3. E-posta alınamıyor: doğru" aria-label="3. E-posta alınamıyor: doğru">✓</a><a class="mark good" href="#talep-4" title="4. Takvim paylaşımı: doğru" aria-label="4. Takvim paylaşımı: doğru">✓</a><a class="mark good" href="#talep-5" title="5. Arşiv klasörü için yetki: doğru" aria-label="5. Arşiv klasörü için yetki: doğru">✓</a><a class="mark good" href="#talep-6" title="6. Klasör erişiminin kaldırılması: doğru" aria-label="6. Klasör erişiminin kaldırılması: doğru">✓</a><a class="mark good" href="#talep-7" title="7. Lisans yenileme talebi: doğru" aria-label="7. Lisans yenileme talebi: doğru">✓</a><a class="mark good" href="#talep-8" title="8. Program kurulumu: doğru" aria-label="8. Program kurulumu: doğru">✓</a><a class="mark good" href="#talep-9" title="9. Fare arızası: doğru" aria-label="9. Fare arızası: doğru">✓</a><a class="mark good" href="#talep-10" title="10. Monitör arızası: doğru" aria-label="10. Monitör arızası: doğru">✓</a><a class="mark good" href="#talep-11" title="11. Ağ bağlantısı kopuyor: doğru" aria-label="11. Ağ bağlantısı kopuyor: doğru">✓</a><a class="mark good" href="#talep-12" title="12. Dosya aktarım hatası: doğru" aria-label="12. Dosya aktarım hatası: doğru">✓</a><strong>11 / 12</strong></div>
+<div class="cells" data-name="Yapay zekâ"><a class="mark good" href="#talep-1" title="1. Şifre sıfırlama talebi: doğru" aria-label="1. Şifre sıfırlama talebi: doğru">✓</a><a class="mark good" href="#talep-2" title="2. Hesap kilidinin kaldırılması: doğru" aria-label="2. Hesap kilidinin kaldırılması: doğru">✓</a><a class="mark good" href="#talep-3" title="3. E-posta alınamıyor: doğru" aria-label="3. E-posta alınamıyor: doğru">✓</a><a class="mark good" href="#talep-4" title="4. Takvim paylaşımı: doğru" aria-label="4. Takvim paylaşımı: doğru">✓</a><a class="mark good" href="#talep-5" title="5. Arşiv klasörü için yetki: doğru" aria-label="5. Arşiv klasörü için yetki: doğru">✓</a><a class="mark good" href="#talep-6" title="6. Klasör erişiminin kaldırılması: doğru" aria-label="6. Klasör erişiminin kaldırılması: doğru">✓</a><a class="mark good" href="#talep-7" title="7. Lisans yenileme talebi: doğru" aria-label="7. Lisans yenileme talebi: doğru">✓</a><a class="mark good" href="#talep-8" title="8. Program kurulumu: doğru" aria-label="8. Program kurulumu: doğru">✓</a><a class="mark good" href="#talep-9" title="9. Fare arızası: doğru" aria-label="9. Fare arızası: doğru">✓</a><a class="mark good" href="#talep-10" title="10. Monitör arızası: doğru" aria-label="10. Monitör arızası: doğru">✓</a><a class="mark good" href="#talep-11" title="11. Ağ bağlantısı kopuyor: doğru" aria-label="11. Ağ bağlantısı kopuyor: doğru">✓</a><a class="mark good" href="#talep-12" title="12. Dosya aktarım hatası: doğru" aria-label="12. Dosya aktarım hatası: doğru">✓</a><strong>12 / 12</strong></div>
+<div class="kind"><b>Dolaylı anlatım</b><span>Beklenen kelimeler geçmiyor</span></div>
+<div class="cells" data-name="Kelime eşleştirme"><a class="mark human" href="#talep-13" title="13. Giriş bilgilerim kabul edilmiyor: insana kaldı" aria-label="13. Giriş bilgilerim kabul edilmiyor: insana kaldı">–</a><a class="mark human" href="#talep-14" title="14. Yeni çalışma arkadaşımızın tanımlanması: insana kaldı" aria-label="14. Yeni çalışma arkadaşımızın tanımlanması: insana kaldı">–</a><a class="mark human" href="#talep-15" title="15. İletilerim karşı tarafa ulaşmıyor: insana kaldı" aria-label="15. İletilerim karşı tarafa ulaşmıyor: insana kaldı">–</a><a class="mark human" href="#talep-16" title="16. Görüşme saatleri yanlış görünüyor: insana kaldı" aria-label="16. Görüşme saatleri yanlış görünüyor: insana kaldı">–</a><a class="mark human" href="#talep-17" title="17. Proje belgelerini göremiyorum: insana kaldı" aria-label="17. Proje belgelerini göremiyorum: insana kaldı">–</a><a class="mark human" href="#talep-18" title="18. Eski birimimin belgeleri hâlâ açık: insana kaldı" aria-label="18. Eski birimimin belgeleri hâlâ açık: insana kaldı">–</a><a class="mark good" href="#talep-19" title="19. Deneme süresi sona erdi: doğru" aria-label="19. Deneme süresi sona erdi: doğru">✓</a><a class="mark human" href="#talep-20" title="20. Tablo yazılımı kendiliğinden kapanıyor: insana kaldı" aria-label="20. Tablo yazılımı kendiliğinden kapanıyor: insana kaldı">–</a><a class="mark human" href="#talep-21" title="21. Cihaz aşırı ısınıyor: insana kaldı" aria-label="21. Cihaz aşırı ısınıyor: insana kaldı">–</a><a class="mark human" href="#talep-22" title="22. Karşı taraf sesimi duymuyor: insana kaldı" aria-label="22. Karşı taraf sesimi duymuyor: insana kaldı">–</a><a class="mark human" href="#talep-23" title="23. Sunuculara ulaşamıyorum: insana kaldı" aria-label="23. Sunuculara ulaşamıyorum: insana kaldı">–</a><a class="mark human" href="#talep-24" title="24. Rapor gönderimi yarıda kalıyor: insana kaldı" aria-label="24. Rapor gönderimi yarıda kalıyor: insana kaldı">–</a><strong>1 / 12</strong></div>
+<div class="cells" data-name="Yapay zekâ"><a class="mark good" href="#talep-13" title="13. Giriş bilgilerim kabul edilmiyor: doğru" aria-label="13. Giriş bilgilerim kabul edilmiyor: doğru">✓</a><a class="mark good" href="#talep-14" title="14. Yeni çalışma arkadaşımızın tanımlanması: doğru" aria-label="14. Yeni çalışma arkadaşımızın tanımlanması: doğru">✓</a><a class="mark good" href="#talep-15" title="15. İletilerim karşı tarafa ulaşmıyor: doğru" aria-label="15. İletilerim karşı tarafa ulaşmıyor: doğru">✓</a><a class="mark good" href="#talep-16" title="16. Görüşme saatleri yanlış görünüyor: doğru" aria-label="16. Görüşme saatleri yanlış görünüyor: doğru">✓</a><a class="mark good" href="#talep-17" title="17. Proje belgelerini göremiyorum: doğru" aria-label="17. Proje belgelerini göremiyorum: doğru">✓</a><a class="mark good" href="#talep-18" title="18. Eski birimimin belgeleri hâlâ açık: doğru" aria-label="18. Eski birimimin belgeleri hâlâ açık: doğru">✓</a><a class="mark good" href="#talep-19" title="19. Deneme süresi sona erdi: doğru" aria-label="19. Deneme süresi sona erdi: doğru">✓</a><a class="mark good" href="#talep-20" title="20. Tablo yazılımı kendiliğinden kapanıyor: doğru" aria-label="20. Tablo yazılımı kendiliğinden kapanıyor: doğru">✓</a><a class="mark good" href="#talep-21" title="21. Cihaz aşırı ısınıyor: doğru" aria-label="21. Cihaz aşırı ısınıyor: doğru">✓</a><a class="mark good" href="#talep-22" title="22. Karşı taraf sesimi duymuyor: doğru" aria-label="22. Karşı taraf sesimi duymuyor: doğru">✓</a><a class="mark good" href="#talep-23" title="23. Sunuculara ulaşamıyorum: doğru" aria-label="23. Sunuculara ulaşamıyorum: doğru">✓</a><a class="mark good" href="#talep-24" title="24. Rapor gönderimi yarıda kalıyor: doğru" aria-label="24. Rapor gönderimi yarıda kalıyor: doğru">✓</a><strong>12 / 12</strong></div>
+<div class="kind"><b>Karışık kelimeler</b><span>Birkaç kişinin kelimesi geçiyor</span></div>
+<div class="cells" data-name="Kelime eşleştirme"><a class="mark human" href="#talep-25" title="25. E-posta şifresi unutuldu: insana kaldı" aria-label="25. E-posta şifresi unutuldu: insana kaldı">–</a><a class="mark good" href="#talep-26" title="26. Program girişinde hesap kilitlendi: doğru" aria-label="26. Program girişinde hesap kilitlendi: doğru">✓</a><a class="mark human" href="#talep-27" title="27. Yeni bilgisayarda e-posta kutusu boş: insana kaldı" aria-label="27. Yeni bilgisayarda e-posta kutusu boş: insana kaldı">–</a><a class="mark good" href="#talep-28" title="28. Toplantı odaları listelenmiyor: doğru" aria-label="28. Toplantı odaları listelenmiyor: doğru">✓</a><a class="mark human" href="#talep-29" title="29. Ağ klasöründe yetki uyarısı: insana kaldı" aria-label="29. Ağ klasöründe yetki uyarısı: insana kaldı">–</a><a class="mark human" href="#talep-30" title="30. Program çıktılarını ortak klasöre kaydedemiyorum: insana kaldı" aria-label="30. Program çıktılarını ortak klasöre kaydedemiyorum: insana kaldı">–</a><a class="mark good" href="#talep-31" title="31. Kurulum sırasında şifre isteniyor: doğru" aria-label="31. Kurulum sırasında şifre isteniyor: doğru">✓</a><a class="mark good" href="#talep-32" title="32. E-posta programının lisansı sona erdi: doğru" aria-label="32. E-posta programının lisansı sona erdi: doğru">✓</a><a class="mark human" href="#talep-33" title="33. USB klavye tanınmıyor: insana kaldı" aria-label="33. USB klavye tanınmıyor: insana kaldı">–</a><a class="mark human" href="#talep-34" title="34. Toplantı odasındaki ekran açılmıyor: insana kaldı" aria-label="34. Toplantı odasındaki ekran açılmıyor: insana kaldı">–</a><a class="mark human" href="#talep-35" title="35. Program çıktısının diğer birime aktarılması: insana kaldı" aria-label="35. Program çıktısının diğer birime aktarılması: insana kaldı">–</a><a class="mark good" href="#talep-36" title="36. Ağ kablosu hasarlı: doğru" aria-label="36. Ağ kablosu hasarlı: doğru">✓</a><strong>5 / 12</strong></div>
+<div class="cells" data-name="Yapay zekâ"><a class="mark good" href="#talep-25" title="25. E-posta şifresi unutuldu: doğru" aria-label="25. E-posta şifresi unutuldu: doğru">✓</a><a class="mark good" href="#talep-26" title="26. Program girişinde hesap kilitlendi: doğru" aria-label="26. Program girişinde hesap kilitlendi: doğru">✓</a><a class="mark good" href="#talep-27" title="27. Yeni bilgisayarda e-posta kutusu boş: doğru" aria-label="27. Yeni bilgisayarda e-posta kutusu boş: doğru">✓</a><a class="mark good" href="#talep-28" title="28. Toplantı odaları listelenmiyor: doğru" aria-label="28. Toplantı odaları listelenmiyor: doğru">✓</a><a class="mark good" href="#talep-29" title="29. Ağ klasöründe yetki uyarısı: doğru" aria-label="29. Ağ klasöründe yetki uyarısı: doğru">✓</a><a class="mark good" href="#talep-30" title="30. Program çıktılarını ortak klasöre kaydedemiyorum: doğru" aria-label="30. Program çıktılarını ortak klasöre kaydedemiyorum: doğru">✓</a><a class="mark good" href="#talep-31" title="31. Kurulum sırasında şifre isteniyor: doğru" aria-label="31. Kurulum sırasında şifre isteniyor: doğru">✓</a><a class="mark good" href="#talep-32" title="32. E-posta programının lisansı sona erdi: doğru" aria-label="32. E-posta programının lisansı sona erdi: doğru">✓</a><a class="mark good" href="#talep-33" title="33. USB klavye tanınmıyor: doğru" aria-label="33. USB klavye tanınmıyor: doğru">✓</a><a class="mark good" href="#talep-34" title="34. Toplantı odasındaki ekran açılmıyor: doğru" aria-label="34. Toplantı odasındaki ekran açılmıyor: doğru">✓</a><a class="mark good" href="#talep-35" title="35. Program çıktısının diğer birime aktarılması: doğru" aria-label="35. Program çıktısının diğer birime aktarılması: doğru">✓</a><a class="mark good" href="#talep-36" title="36. Ağ kablosu hasarlı: doğru" aria-label="36. Ağ kablosu hasarlı: doğru">✓</a><strong>12 / 12</strong></div>
+<div class="kind"><b>Belirsiz</b><span>İstek belli değil ya da ekibin işi değil</span></div>
+<div class="cells" data-name="Kelime eşleştirme"><a class="mark good" href="#talep-37" title="37. Destek talebi: doğru" aria-label="37. Destek talebi: doğru">✓</a><a class="mark good" href="#talep-38" title="38. Acil: doğru" aria-label="38. Acil: doğru">✓</a><a class="mark good" href="#talep-39" title="39. Önceki talebim hakkında: doğru" aria-label="39. Önceki talebim hakkında: doğru">✓</a><a class="mark good" href="#talep-40" title="40. Aynı sorun devam ediyor: doğru" aria-label="40. Aynı sorun devam ediyor: doğru">✓</a><a class="mark good" href="#talep-41" title="41. Teşekkür: doğru" aria-label="41. Teşekkür: doğru">✓</a><a class="mark wrong" href="#talep-42" title="42. Şifre talebi kapatılabilir: yanlış kişi" aria-label="42. Şifre talebi kapatılabilir: yanlış kişi">✕</a><a class="mark wrong" href="#talep-43" title="43. Ayrıntılar iletildi: yanlış kişi" aria-label="43. Ayrıntılar iletildi: yanlış kişi">✕</a><a class="mark good" href="#talep-44" title="44. Görüşme talebi: doğru" aria-label="44. Görüşme talebi: doğru">✓</a><a class="mark good" href="#talep-45" title="45. Ekteki görsel hakkında: doğru" aria-label="45. Ekteki görsel hakkında: doğru">✓</a><a class="mark good" href="#talep-46" title="46. Talep süreleri hakkında bilgi: doğru" aria-label="46. Talep süreleri hakkında bilgi: doğru">✓</a><a class="mark good" href="#talep-47" title="47. Klima arızası: doğru" aria-label="47. Klima arızası: doğru">✓</a><a class="mark good" href="#talep-48" title="48. Yanlışlıkla açılan talep: doğru" aria-label="48. Yanlışlıkla açılan talep: doğru">✓</a><strong>10 / 12</strong></div>
+<div class="cells" data-name="Yapay zekâ"><a class="mark good" href="#talep-37" title="37. Destek talebi: doğru" aria-label="37. Destek talebi: doğru">✓</a><a class="mark good" href="#talep-38" title="38. Acil: doğru" aria-label="38. Acil: doğru">✓</a><a class="mark good" href="#talep-39" title="39. Önceki talebim hakkında: doğru" aria-label="39. Önceki talebim hakkında: doğru">✓</a><a class="mark good" href="#talep-40" title="40. Aynı sorun devam ediyor: doğru" aria-label="40. Aynı sorun devam ediyor: doğru">✓</a><a class="mark good" href="#talep-41" title="41. Teşekkür: doğru" aria-label="41. Teşekkür: doğru">✓</a><a class="mark good" href="#talep-42" title="42. Şifre talebi kapatılabilir: doğru" aria-label="42. Şifre talebi kapatılabilir: doğru">✓</a><a class="mark good" href="#talep-43" title="43. Ayrıntılar iletildi: doğru" aria-label="43. Ayrıntılar iletildi: doğru">✓</a><a class="mark good" href="#talep-44" title="44. Görüşme talebi: doğru" aria-label="44. Görüşme talebi: doğru">✓</a><a class="mark good" href="#talep-45" title="45. Ekteki görsel hakkında: doğru" aria-label="45. Ekteki görsel hakkında: doğru">✓</a><a class="mark good" href="#talep-46" title="46. Talep süreleri hakkında bilgi: doğru" aria-label="46. Talep süreleri hakkında bilgi: doğru">✓</a><a class="mark good" href="#talep-47" title="47. Klima arızası: doğru" aria-label="47. Klima arızası: doğru">✓</a><a class="mark good" href="#talep-48" title="48. Yanlışlıkla açılan talep: doğru" aria-label="48. Yanlışlıkla açılan talep: doğru">✓</a><strong>12 / 12</strong></div>
+</div>
+</div>
+</section>
+
+<section>
+<h2>Aynı talebe iki yöntem ne dedi?</h2>
+<p class="hint">Sarı işaretli yerler, kelime eşleştirmenin talepte tanıdığı kelimeler. Gerisini görmüyor. Yapay zekânın yazdığı neden, modelin kendi cümlesi.</p>
+<article class="case">
+<div class="ticket"><h3>Sunuculara ulaşamıyorum</h3><p>Masam taşındıktan sonra hiçbir sunucuya ulaşamıyorum, yan masadaki arkadaşımda sorun yok. Kontrol edilmesini rica ederim.</p></div>
+<div class="answers">
+<div class="answer"><h4>Kelime eşleştirme</h4><p>Listelerdeki hiçbir kelime geçmiyor.</p><div class="decision"><i class="mark human">–</i><span>İnsana bıraktı</span></div></div>
+<div class="answer"><h4>Yapay zekâ</h4><p>“Ağ bağlantısı ve sunucu erişim sorunları Tuna Bilir&#x27;in sorumluluk alanındadır.”</p><div class="decision"><i class="mark good">✓</i><span>Tuna Bilir, doğru</span></div></div>
+</div>
+</article>
+<article class="case">
+<div class="ticket"><h3>E-<mark>posta</mark> <mark>şifresi</mark> unutuldu</h3><p>E-<mark>posta</mark> <mark>programı</mark> açılırken <mark>şifre</mark> istiyor, <mark>şifremi</mark> hatırlamıyorum. Sıfırlanmasını rica ederim.</p></div>
+<div class="answers">
+<div class="answer"><h4>Kelime eşleştirme</h4><p>Eşitlik çıktı: Ece Yalın (şifresi), Kaan Duru (posta), Mert Ovalı (programı).</p><div class="decision"><i class="mark human">–</i><span>İnsana bıraktı</span></div></div>
+<div class="answer"><h4>Yapay zekâ</h4><p>“Kullanıcı e-posta şifresini sıfırlamak için destek istiyor.”</p><div class="decision"><i class="mark good">✓</i><span>Ece Yalın, doğru</span></div></div>
+</div>
+</article>
+<article class="case">
+<div class="ticket"><h3><mark>USB</mark> <mark>klavye</mark> tanınmıyor</h3><p><mark>USB</mark> <mark>klavyem</mark> çalışmıyor. Aynı girişe başka bir <mark>klavye</mark> taktığımda çalışıyor. Değiştirilmesini rica ederim.</p></div>
+<div class="answers">
+<div class="answer"><h4>Kelime eşleştirme</h4><p>Eşitlik çıktı: Derya Su (klavye), Tuna Bilir (USB).</p><div class="decision"><i class="mark human">–</i><span>İnsana bıraktı</span></div></div>
+<div class="answer"><h4>Yapay zekâ</h4><p>“Klavye ve donanım arızası ile ilgili bir talep olduğu için.”</p><div class="decision"><i class="mark good">✓</i><span>Derya Su, doğru</span></div></div>
+</div>
+</article>
+<article class="case">
+<div class="ticket"><h3><mark>Şifre</mark> talebi kapatılabilir</h3><p><mark>Şifremle</mark> ilgili sorun çözüldü. Talebin kapatılmasını rica ederim.</p></div>
+<div class="answers">
+<div class="answer"><h4>Kelime eşleştirme</h4><p>Tutan kelimeler: Ece Yalın (Şifre).</p><div class="decision"><i class="mark wrong">✕</i><span>Ece Yalın, yanlış kişi</span></div></div>
+<div class="answer"><h4>Yapay zekâ</h4><p>“Sorun zaten çözülmüş.”</p><div class="decision"><i class="mark good">✓</i><span>İnsana bıraktı, doğru</span></div></div>
+</div>
+</article>
+</section>
+
+<section>
+<h2>Nasıl karar veriyorlar?</h2>
+<div class="ways">
+<div class="way"><h3>Kelime eşleştirme</h3><ol>
+<li>Her kişinin bir kelime listesi var: şifre, klasör, lisans gibi.</li>
+<li>Talepte kimin kelimesi daha çok geçiyorsa ona gönderir.</li>
+<li>Kelime geçmiyorsa ya da eşitlik varsa insana bırakır.</li>
+</ol></div>
+<div class="way"><h3>Yapay zekâ</h3><ol>
+<li>Kimin hangi işe baktığını ve talebin tamamını okur.</li>
+<li>Asıl isteği bulur, bir kişi seçer ve nedenini yazar.</li>
+<li>İstek belli değilse ya da iş kimsenin değilse insana bırakır.</li>
+</ol></div>
+</div>
+<p class="hint" style="margin-top:16px">Model (gemma4:12b) aynı bilgisayarın içinde çalışır, talep metni dışarı çıkmaz. Bir talebe ortanca 2,3 saniyede karar verdi. İlk talep, model belleğe yüklenirken 28 saniye sürdü.</p>
+</section>
+
+<section>
+<h2>Bütün talepler</h2>
+<p class="hint">Kararları tek tek kontrol etmek için.</p>
+<div class="filters" role="group" aria-label="Talepleri süz"><button type="button" data-filter="all" aria-pressed="true">Hepsi (48)</button><button type="button" data-filter="different" aria-pressed="false">Farklı sonuç verenler (21)</button><button type="button" data-filter="clear" aria-pressed="false">Açık anlatım (12)</button><button type="button" data-filter="indirect" aria-pressed="false">Dolaylı anlatım (12)</button><button type="button" data-filter="mixed" aria-pressed="false">Karışık kelimeler (12)</button><button type="button" data-filter="unclear" aria-pressed="false">Belirsiz (12)</button></div>
+<div class="scroll">
+<table>
+<thead><tr><th>No</th><th>Talep</th><th>Doğrusu</th><th>Kelime eşleştirme</th><th>Yapay zekâ</th></tr></thead>
+<tbody>
+<tr id="talep-1" data-tags="different clear">
+<td>1</td>
+<td><b><mark>Şifre</mark> sıfırlama talebi</b><p>İzin dönüşü <mark>bilgisayar</mark> <mark>şifremi</mark> hatırlayamadım. <mark>Şifremin</mark> sıfırlanmasını rica ederim.</p></td>
+<td>Ece Yalın</td>
+<td><div class="decision"><i class="mark human">–</i><span>İnsana bıraktı</span></div><p>Eşitlik çıktı: Ece Yalın (Şifre), Derya Su (bilgisayar).</p></td>
+<td><div class="decision"><i class="mark good">✓</i><span>Ece Yalın, doğru</span></div><p>“Kullanıcı şifre sıfırlama işlemi talep ediyor.”</p></td>
+</tr>
+<tr id="talep-2" data-tags="clear">
+<td>2</td>
+<td><b><mark>Hesap</mark> kilidinin kaldırılması</b><p><mark>Kullanıcı</mark> <mark>hesabım</mark> <mark>kilitlendi</mark>, <mark>oturum</mark> açamıyorum. Kilidin kaldırılmasını rica ederim.</p></td>
+<td>Ece Yalın</td>
+<td><div class="decision"><i class="mark good">✓</i><span>Ece Yalın, doğru</span></div><p>Tutan kelimeler: Ece Yalın (Hesap, kilitlendi, oturum, Kullanıcı).</p></td>
+<td><div class="decision"><i class="mark good">✓</i><span>Ece Yalın, doğru</span></div><p>“Kullanıcı hesabı kilidinin kaldırılması talebi Ece Yalın&#x27;ın sorumluluk alanındadır.”</p></td>
+</tr>
+<tr id="talep-3" data-tags="clear">
+<td>3</td>
+<td><b>E-<mark>posta</mark> alınamıyor</b><p>Dünden beri e-<mark>posta</mark> alamıyorum, gönderim yapabiliyorum. Kontrol edilmesini rica ederim.</p></td>
+<td>Kaan Duru</td>
+<td><div class="decision"><i class="mark good">✓</i><span>Kaan Duru, doğru</span></div><p>Tutan kelimeler: Kaan Duru (posta).</p></td>
+<td><div class="decision"><i class="mark good">✓</i><span>Kaan Duru, doğru</span></div><p>“E-posta alma ve gönderme sorunları Kaan Duru&#x27;nun sorumluluk alanındadır.”</p></td>
+</tr>
+<tr id="talep-4" data-tags="clear">
+<td>4</td>
+<td><b><mark>Takvim</mark> paylaşımı</b><p><mark>Takvimimi</mark> ekip arkadaşlarımla paylaşmak istiyorum ancak paylaşma seçeneği görünmüyor. Destek verilmesini rica ederim.</p></td>
+<td>Kaan Duru</td>
+<td><div class="decision"><i class="mark good">✓</i><span>Kaan Duru, doğru</span></div><p>Tutan kelimeler: Kaan Duru (Takvim).</p></td>
+<td><div class="decision"><i class="mark good">✓</i><span>Kaan Duru, doğru</span></div><p>“Takvim ve toplantı davetleri ile ilgili bir sorun.”</p></td>
+</tr>
+<tr id="talep-5" data-tags="clear">
+<td>5</td>
+<td><b>Arşiv <mark>klasörü</mark> için <mark>yetki</mark></b><p>Arşiv <mark>klasörü</mark> için okuma <mark>yetkisi</mark> tanımlanmasını rica ederim.</p></td>
+<td>Selin Ak</td>
+<td><div class="decision"><i class="mark good">✓</i><span>Selin Ak, doğru</span></div><p>Tutan kelimeler: Selin Ak (yetki, klasörü).</p></td>
+<td><div class="decision"><i class="mark good">✓</i><span>Selin Ak, doğru</span></div><p>“Ortak klasörlere erişim yetkisi talebi.”</p></td>
+</tr>
+<tr id="talep-6" data-tags="clear">
+<td>6</td>
+<td><b><mark>Klasör</mark> <mark>erişiminin</mark> kaldırılması</b><p>Projeden ayrılan iki arkadaşımızın ortak <mark>klasöre</mark> <mark>erişiminin</mark> kaldırılmasını rica ederim.</p></td>
+<td>Selin Ak</td>
+<td><div class="decision"><i class="mark good">✓</i><span>Selin Ak, doğru</span></div><p>Tutan kelimeler: Selin Ak (erişiminin, Klasör).</p></td>
+<td><div class="decision"><i class="mark good">✓</i><span>Selin Ak, doğru</span></div><p>“Ortak klasör erişim yetkilerinin kaldırılması talebi Selin Ak&#x27;ın sorumluluk alanındadır.”</p></td>
+</tr>
+<tr id="talep-7" data-tags="clear">
+<td>7</td>
+<td><b><mark>Lisans</mark> yenileme talebi</b><p>Kullandığım <mark>hesaplama</mark> <mark>programının</mark> <mark>lisansı</mark> ay sonunda bitiyor. Yenilenmesini rica ederim.</p></td>
+<td>Mert Ovalı</td>
+<td><div class="decision"><i class="mark good">✓</i><span>Mert Ovalı, doğru</span></div><p>Tutan kelimeler: Mert Ovalı (programının, Lisans), Ece Yalın (hesaplama).</p></td>
+<td><div class="decision"><i class="mark good">✓</i><span>Mert Ovalı, doğru</span></div><p>“Program lisansı alma ve yenileme işlemleri Mert Ovalı&#x27;nın sorumluluğundadır.”</p></td>
+</tr>
+<tr id="talep-8" data-tags="clear">
+<td>8</td>
+<td><b><mark>Program</mark> <mark>kurulumu</mark></b><p>Tablo karşılaştırma <mark>programının</mark> <mark>bilgisayarıma</mark> <mark>kurulmasını</mark> rica ederim.</p></td>
+<td>Mert Ovalı</td>
+<td><div class="decision"><i class="mark good">✓</i><span>Mert Ovalı, doğru</span></div><p>Tutan kelimeler: Mert Ovalı (Program, kurulumu), Derya Su (bilgisayarıma).</p></td>
+<td><div class="decision"><i class="mark good">✓</i><span>Mert Ovalı, doğru</span></div><p>“Program kurulumu talebi Mert Ovalı&#x27;nın sorumluluk alanındadır.”</p></td>
+</tr>
+<tr id="talep-9" data-tags="clear">
+<td>9</td>
+<td><b><mark>Fare</mark> arızası</b><p><mark>Faremin</mark> sol tuşu çalışmıyor. Yenisiyle değiştirilmesini rica ederim.</p></td>
+<td>Derya Su</td>
+<td><div class="decision"><i class="mark good">✓</i><span>Derya Su, doğru</span></div><p>Tutan kelimeler: Derya Su (Fare).</p></td>
+<td><div class="decision"><i class="mark good">✓</i><span>Derya Su, doğru</span></div><p>“Fare arızası ve yeni donanım talebi Derya Su&#x27;nun sorumluluk alanındadır.”</p></td>
+</tr>
+<tr id="talep-10" data-tags="clear">
+<td>10</td>
+<td><b><mark>Monitör</mark> arızası</b><p><mark>Monitörümün</mark> <mark>ekranında</mark> kalıcı çizgiler oluştu. İncelenmesini rica ederim.</p></td>
+<td>Derya Su</td>
+<td><div class="decision"><i class="mark good">✓</i><span>Derya Su, doğru</span></div><p>Tutan kelimeler: Derya Su (Monitör, ekranında).</p></td>
+<td><div class="decision"><i class="mark good">✓</i><span>Derya Su, doğru</span></div><p>“Monitör arızası donanım kapsamına girmektedir.”</p></td>
+</tr>
+<tr id="talep-11" data-tags="clear">
+<td>11</td>
+<td><b><mark>Ağ</mark> <mark>bağlantısı</mark> kopuyor</b><p>Gün içinde <mark>ağ</mark> <mark>bağlantım</mark> sık sık kopuyor ve kendiliğinden geri geliyor. Kontrol edilmesini rica ederim.</p></td>
+<td>Tuna Bilir</td>
+<td><div class="decision"><i class="mark good">✓</i><span>Tuna Bilir, doğru</span></div><p>Tutan kelimeler: Tuna Bilir (Ağ, bağlantısı).</p></td>
+<td><div class="decision"><i class="mark good">✓</i><span>Tuna Bilir, doğru</span></div><p>“Ağ bağlantısı ve kablo sorunları Tuna Bilir&#x27;in sorumluluk alanındadır.”</p></td>
+</tr>
+<tr id="talep-12" data-tags="clear">
+<td>12</td>
+<td><b>Dosya <mark>aktarım</mark> hatası</b><p>Diğer birime dosya <mark>aktarırken</mark> <mark>aktarım</mark> başarısız uyarısı alıyorum. Destek verilmesini rica ederim.</p></td>
+<td>Tuna Bilir</td>
+<td><div class="decision"><i class="mark good">✓</i><span>Tuna Bilir, doğru</span></div><p>Tutan kelimeler: Tuna Bilir (aktarım).</p></td>
+<td><div class="decision"><i class="mark good">✓</i><span>Tuna Bilir, doğru</span></div><p>“Birimler arası dosya aktarımı sorunları Tuna Bilir&#x27;in sorumluluk alanındadır.”</p></td>
+</tr>
+<tr id="talep-13" data-tags="different indirect">
+<td>13</td>
+<td><b>Giriş bilgilerim kabul edilmiyor</b><p>Tatilden önce belirlediğim bilgiyi hatırlamıyorum, denemelerimin hepsi hatalı görünüyor. Yenisini belirleyebilmem için destek verilmesini rica ederim.</p></td>
+<td>Ece Yalın</td>
+<td><div class="decision"><i class="mark human">–</i><span>İnsana bıraktı</span></div><p>Listelerdeki hiçbir kelime geçmiyor.</p></td>
+<td><div class="decision"><i class="mark good">✓</i><span>Ece Yalın, doğru</span></div><p>“Kullanıcı şifresini unuttuğu için sıfırlama talebinde bulunuyor.”</p></td>
+</tr>
+<tr id="talep-14" data-tags="different indirect">
+<td>14</td>
+<td><b>Yeni çalışma arkadaşımızın tanımlanması</b><p>Önümüzdeki hafta göreve başlayacak arkadaşımızın sistemlere girebilmesi için gerekli tanımların yapılmasını rica ederim.</p></td>
+<td>Ece Yalın</td>
+<td><div class="decision"><i class="mark human">–</i><span>İnsana bıraktı</span></div><p>Listelerdeki hiçbir kelime geçmiyor.</p></td>
+<td><div class="decision"><i class="mark good">✓</i><span>Ece Yalın, doğru</span></div><p>“Yeni kullanıcı hesabı açma ve sistem tanımlama işlemi Ece Yalın&#x27;ın sorumluluk alanındadır.”</p></td>
+</tr>
+<tr id="talep-15" data-tags="different indirect">
+<td>15</td>
+<td><b>İletilerim karşı tarafa ulaşmıyor</b><p>Gönderdiğim iletiler karşı tarafın gelen kutusunda görünmüyor, bende ise gönderilmiş olarak duruyor. Kontrol edilmesini rica ederim.</p></td>
+<td>Kaan Duru</td>
+<td><div class="decision"><i class="mark human">–</i><span>İnsana bıraktı</span></div><p>Listelerdeki hiçbir kelime geçmiyor.</p></td>
+<td><div class="decision"><i class="mark good">✓</i><span>Kaan Duru, doğru</span></div><p>“Mail gönderme ve alma sorunları Kaan Duru&#x27;nun sorumluluk alanındadır.”</p></td>
+</tr>
+<tr id="talep-16" data-tags="different indirect">
+<td>16</td>
+<td><b>Görüşme saatleri yanlış görünüyor</b><p>Planladığım görüşmeler katılımcılarda iki saat ileri görünüyor. Düzeltilmesini rica ederim.</p></td>
+<td>Kaan Duru</td>
+<td><div class="decision"><i class="mark human">–</i><span>İnsana bıraktı</span></div><p>Listelerdeki hiçbir kelime geçmiyor.</p></td>
+<td><div class="decision"><i class="mark good">✓</i><span>Kaan Duru, doğru</span></div><p>“Takvim ve toplantı davetleri ile ilgili bir sorun.”</p></td>
+</tr>
+<tr id="talep-17" data-tags="different indirect">
+<td>17</td>
+<td><b>Proje belgelerini göremiyorum</b><p>Ekip arkadaşlarımın açabildiği ortak proje belgelerini ben göremiyorum. Aynı belgeleri görebilmem için düzenleme yapılmasını rica ederim.</p></td>
+<td>Selin Ak</td>
+<td><div class="decision"><i class="mark human">–</i><span>İnsana bıraktı</span></div><p>Listelerdeki hiçbir kelime geçmiyor.</p></td>
+<td><div class="decision"><i class="mark good">✓</i><span>Selin Ak, doğru</span></div><p>“Ortak klasörlere erişim yetkisi talebi.”</p></td>
+</tr>
+<tr id="talep-18" data-tags="different indirect">
+<td>18</td>
+<td><b>Eski birimimin belgeleri hâlâ açık</b><p>İki hafta önce başka bir birime geçtim ancak eski birimimin ortak belgelerini hâlâ açabiliyorum. Bunun kapatılmasını rica ederim.</p></td>
+<td>Selin Ak</td>
+<td><div class="decision"><i class="mark human">–</i><span>İnsana bıraktı</span></div><p>Listelerdeki hiçbir kelime geçmiyor.</p></td>
+<td><div class="decision"><i class="mark good">✓</i><span>Selin Ak, doğru</span></div><p>“Birim değişikliği sonrası ortak klasör yetkilerinin düzenlenmesi talebi.”</p></td>
+</tr>
+<tr id="talep-19" data-tags="indirect">
+<td>19</td>
+<td><b>Deneme süresi sona erdi</b><p>Çizim yaptığım yazılım deneme süresinin bittiğini belirtiyor ve çalışmamı kaydetmiyor. Tam <mark>sürümün</mark> sağlanmasını rica ederim.</p></td>
+<td>Mert Ovalı</td>
+<td><div class="decision"><i class="mark good">✓</i><span>Mert Ovalı, doğru</span></div><p>Tutan kelimeler: Mert Ovalı (sürümün).</p></td>
+<td><div class="decision"><i class="mark good">✓</i><span>Mert Ovalı, doğru</span></div><p>“Program lisansı ve tam sürüm talebi olduğu için Mert Ovalı&#x27;ya yönlendirildi.”</p></td>
+</tr>
+<tr id="talep-20" data-tags="different indirect">
+<td>20</td>
+<td><b>Tablo yazılımı kendiliğinden kapanıyor</b><p>Büyük tabloları açtığımda yazılım uyarı vermeden kapanıyor. Diğer yazılımlarda sorun yaşamıyorum. İncelenmesini rica ederim.</p></td>
+<td>Mert Ovalı</td>
+<td><div class="decision"><i class="mark human">–</i><span>İnsana bıraktı</span></div><p>Listelerdeki hiçbir kelime geçmiyor.</p></td>
+<td><div class="decision"><i class="mark good">✓</i><span>Mert Ovalı, doğru</span></div><p>“Programların hata vermesi veya kapanması sorununa bakıyor.”</p></td>
+</tr>
+<tr id="talep-21" data-tags="different indirect">
+<td>21</td>
+<td><b>Cihaz aşırı ısınıyor</b><p>Masamdaki cihaz kısa sürede ısınıyor ve fanı sürekli yüksek sesle çalışıyor. İncelenmesini rica ederim.</p></td>
+<td>Derya Su</td>
+<td><div class="decision"><i class="mark human">–</i><span>İnsana bıraktı</span></div><p>Listelerdeki hiçbir kelime geçmiyor.</p></td>
+<td><div class="decision"><i class="mark good">✓</i><span>Derya Su, doğru</span></div><p>“Cihazın ısınması ve donanım arızası ile ilgili bir sorun.”</p></td>
+</tr>
+<tr id="talep-22" data-tags="different indirect">
+<td>22</td>
+<td><b>Karşı taraf sesimi duymuyor</b><p>Görüntülü görüşmelerde sesim gitmiyor. Mikrofonu başka bir cihazda denedim, orada da çalışmadı. Değiştirilmesini rica ederim.</p></td>
+<td>Derya Su</td>
+<td><div class="decision"><i class="mark human">–</i><span>İnsana bıraktı</span></div><p>Listelerdeki hiçbir kelime geçmiyor.</p></td>
+<td><div class="decision"><i class="mark good">✓</i><span>Derya Su, doğru</span></div><p>“Mikrofon arızası ve yeni donanım talebi olduğu için.”</p></td>
+</tr>
+<tr id="talep-23" data-tags="different indirect">
+<td>23</td>
+<td><b>Sunuculara ulaşamıyorum</b><p>Masam taşındıktan sonra hiçbir sunucuya ulaşamıyorum, yan masadaki arkadaşımda sorun yok. Kontrol edilmesini rica ederim.</p></td>
+<td>Tuna Bilir</td>
+<td><div class="decision"><i class="mark human">–</i><span>İnsana bıraktı</span></div><p>Listelerdeki hiçbir kelime geçmiyor.</p></td>
+<td><div class="decision"><i class="mark good">✓</i><span>Tuna Bilir, doğru</span></div><p>“Ağ bağlantısı ve sunucu erişim sorunları Tuna Bilir&#x27;in sorumluluk alanındadır.”</p></td>
+</tr>
+<tr id="talep-24" data-tags="different indirect">
+<td>24</td>
+<td><b>Rapor gönderimi yarıda kalıyor</b><p>Hazırladığım büyük raporu diğer birimin alanına yüklerken işlem yüzde ellide duruyor. Kontrol edilmesini rica ederim.</p></td>
+<td>Tuna Bilir</td>
+<td><div class="decision"><i class="mark human">–</i><span>İnsana bıraktı</span></div><p>Listelerdeki hiçbir kelime geçmiyor.</p></td>
+<td><div class="decision"><i class="mark good">✓</i><span>Tuna Bilir, doğru</span></div><p>“Birimler arası dosya aktarımı ve ağ bağlantısı sorunu.”</p></td>
+</tr>
+<tr id="talep-25" data-tags="different mixed">
+<td>25</td>
+<td><b>E-<mark>posta</mark> <mark>şifresi</mark> unutuldu</b><p>E-<mark>posta</mark> <mark>programı</mark> açılırken <mark>şifre</mark> istiyor, <mark>şifremi</mark> hatırlamıyorum. Sıfırlanmasını rica ederim.</p></td>
+<td>Ece Yalın</td>
+<td><div class="decision"><i class="mark human">–</i><span>İnsana bıraktı</span></div><p>Eşitlik çıktı: Ece Yalın (şifresi), Kaan Duru (posta), Mert Ovalı (programı).</p></td>
+<td><div class="decision"><i class="mark good">✓</i><span>Ece Yalın, doğru</span></div><p>“Kullanıcı e-posta şifresini sıfırlamak için destek istiyor.”</p></td>
+</tr>
+<tr id="talep-26" data-tags="mixed">
+<td>26</td>
+<td><b><mark>Program</mark> girişinde <mark>hesap</mark> <mark>kilitlendi</mark></b><p>Çizim <mark>programına</mark> girerken bilgilerimi birkaç kez hatalı yazdım ve <mark>kullanıcı</mark> <mark>hesabım</mark> <mark>kilitlendi</mark>. Açılmasını rica ederim.</p></td>
+<td>Ece Yalın</td>
+<td><div class="decision"><i class="mark good">✓</i><span>Ece Yalın, doğru</span></div><p>Tutan kelimeler: Ece Yalın (hesap, kilitlendi, kullanıcı), Mert Ovalı (Program).</p></td>
+<td><div class="decision"><i class="mark good">✓</i><span>Ece Yalın, doğru</span></div><p>“Kullanıcı hesabı kilitlenmesi ve şifre sorunları Ece Yalın&#x27;ın sorumluluk alanındadır.”</p></td>
+</tr>
+<tr id="talep-27" data-tags="different mixed">
+<td>27</td>
+<td><b>Yeni <mark>bilgisayarda</mark> e-<mark>posta</mark> kutusu boş</b><p><mark>Bilgisayarım</mark> yenilendi. Yeni <mark>bilgisayarda</mark> e-<mark>posta</mark> kutum boş görünüyor, eski iletilerimi göremiyorum. Kontrol edilmesini rica ederim.</p></td>
+<td>Kaan Duru</td>
+<td><div class="decision"><i class="mark human">–</i><span>İnsana bıraktı</span></div><p>Eşitlik çıktı: Kaan Duru (posta), Derya Su (bilgisayarda).</p></td>
+<td><div class="decision"><i class="mark good">✓</i><span>Kaan Duru, doğru</span></div><p>“E-posta kutusu ve mail iletileriyle ilgili bir sorun olduğu için Kaan Duru&#x27;ya yönlendirildi.”</p></td>
+</tr>
+<tr id="talep-28" data-tags="mixed">
+<td>28</td>
+<td><b><mark>Toplantı</mark> odaları listelenmiyor</b><p><mark>Toplantı</mark> <mark>daveti</mark> hazırlarken oda seçme <mark>ekranı</mark> boş geliyor. Kontrol edilmesini rica ederim.</p></td>
+<td>Kaan Duru</td>
+<td><div class="decision"><i class="mark good">✓</i><span>Kaan Duru, doğru</span></div><p>Tutan kelimeler: Kaan Duru (daveti, Toplantı), Derya Su (ekranı).</p></td>
+<td><div class="decision"><i class="mark good">✓</i><span>Kaan Duru, doğru</span></div><p>“Toplantı davetleri ve takvimle ilgili bir sorun olduğu için Kaan Duru&#x27;ya yönlendirildi.”</p></td>
+</tr>
+<tr id="talep-29" data-tags="different mixed">
+<td>29</td>
+<td><b><mark>Ağ</mark> <mark>klasöründe</mark> <mark>yetki</mark> uyarısı</b><p><mark>Ağ</mark> <mark>bağlantımda</mark> sorun yok ancak ortak <mark>klasörü</mark> açarken <mark>yetkiniz</mark> bulunmuyor uyarısı alıyorum. Düzenlenmesini rica ederim.</p></td>
+<td>Selin Ak</td>
+<td><div class="decision"><i class="mark human">–</i><span>İnsana bıraktı</span></div><p>Eşitlik çıktı: Selin Ak (yetki, klasöründe), Tuna Bilir (Ağ, bağlantımda).</p></td>
+<td><div class="decision"><i class="mark good">✓</i><span>Selin Ak, doğru</span></div><p>“Kullanıcı ortak klasöre erişim yetkisi talep ediyor.”</p></td>
+</tr>
+<tr id="talep-30" data-tags="different mixed">
+<td>30</td>
+<td><b><mark>Program</mark> çıktılarını ortak <mark>klasöre</mark> kaydedemiyorum</b><p><mark>Programın</mark> çıktılarını ortak <mark>klasöre</mark> kaydetmek istediğimde kaydetme izniniz yok uyarısı alıyorum. İzin tanımlanmasını rica ederim.</p></td>
+<td>Selin Ak</td>
+<td><div class="decision"><i class="mark human">–</i><span>İnsana bıraktı</span></div><p>Eşitlik çıktı: Selin Ak (klasöre), Mert Ovalı (Program).</p></td>
+<td><div class="decision"><i class="mark good">✓</i><span>Selin Ak, doğru</span></div><p>“Kullanıcı ortak klasöre erişim yetkisi talep etmektedir.”</p></td>
+</tr>
+<tr id="talep-31" data-tags="mixed">
+<td>31</td>
+<td><b><mark>Kurulum</mark> sırasında <mark>şifre</mark> isteniyor</b><p>İhtiyaç duyduğum <mark>programı</mark> kurarken yönetici <mark>şifresi</mark> isteniyor. <mark>Kurulumun</mark> tarafınızca yapılmasını rica ederim.</p></td>
+<td>Mert Ovalı</td>
+<td><div class="decision"><i class="mark good">✓</i><span>Mert Ovalı, doğru</span></div><p>Tutan kelimeler: Mert Ovalı (programı, Kurulum), Ece Yalın (şifre).</p></td>
+<td><div class="decision"><i class="mark good">✓</i><span>Mert Ovalı, doğru</span></div><p>“Program kurulumu ve lisans işlemleri Mert Ovalı&#x27;nın sorumluluk alanındadır.”</p></td>
+</tr>
+<tr id="talep-32" data-tags="mixed">
+<td>32</td>
+<td><b>E-<mark>posta</mark> <mark>programının</mark> <mark>lisansı</mark> sona erdi</b><p>E-<mark>posta</mark> <mark>programı</mark> açılırken <mark>lisansın</mark> sona erdiği belirtiliyor. <mark>Lisansın</mark> yenilenmesini rica ederim.</p></td>
+<td>Mert Ovalı</td>
+<td><div class="decision"><i class="mark good">✓</i><span>Mert Ovalı, doğru</span></div><p>Tutan kelimeler: Mert Ovalı (programının, lisansı), Kaan Duru (posta).</p></td>
+<td><div class="decision"><i class="mark good">✓</i><span>Mert Ovalı, doğru</span></div><p>“Program lisansı alma ve yenileme işlemleri Mert Ovalı&#x27;nın sorumluluğundadır.”</p></td>
+</tr>
+<tr id="talep-33" data-tags="different mixed">
+<td>33</td>
+<td><b><mark>USB</mark> <mark>klavye</mark> tanınmıyor</b><p><mark>USB</mark> <mark>klavyem</mark> çalışmıyor. Aynı girişe başka bir <mark>klavye</mark> taktığımda çalışıyor. Değiştirilmesini rica ederim.</p></td>
+<td>Derya Su</td>
+<td><div class="decision"><i class="mark human">–</i><span>İnsana bıraktı</span></div><p>Eşitlik çıktı: Derya Su (klavye), Tuna Bilir (USB).</p></td>
+<td><div class="decision"><i class="mark good">✓</i><span>Derya Su, doğru</span></div><p>“Klavye ve donanım arızası ile ilgili bir talep olduğu için.”</p></td>
+</tr>
+<tr id="talep-34" data-tags="different mixed">
+<td>34</td>
+<td><b><mark>Toplantı</mark> odasındaki <mark>ekran</mark> açılmıyor</b><p><mark>Toplantı</mark> odasındaki büyük <mark>ekran</mark> bugün açılmadı, güç ışığı da yanmıyor. İncelenmesini rica ederim.</p></td>
+<td>Derya Su</td>
+<td><div class="decision"><i class="mark human">–</i><span>İnsana bıraktı</span></div><p>Eşitlik çıktı: Kaan Duru (Toplantı), Derya Su (ekran).</p></td>
+<td><div class="decision"><i class="mark good">✓</i><span>Derya Su, doğru</span></div><p>“Monitör ve donanım arızaları Derya Su&#x27;nun sorumluluk alanındadır.”</p></td>
+</tr>
+<tr id="talep-35" data-tags="different mixed">
+<td>35</td>
+<td><b><mark>Program</mark> çıktısının diğer birime <mark>aktarılması</mark></b><p><mark>Programdan</mark> aldığım çıktıyı diğer birime <mark>aktarmam</mark> gerekiyor ancak <mark>aktarım</mark> başlamıyor. Destek verilmesini rica ederim.</p></td>
+<td>Tuna Bilir</td>
+<td><div class="decision"><i class="mark human">–</i><span>İnsana bıraktı</span></div><p>Eşitlik çıktı: Mert Ovalı (Program), Tuna Bilir (aktarılması).</p></td>
+<td><div class="decision"><i class="mark good">✓</i><span>Tuna Bilir, doğru</span></div><p>“Birimler arası dosya aktarımı sorunu olduğu için Tuna Bilir&#x27;e yönlendirildi.”</p></td>
+</tr>
+<tr id="talep-36" data-tags="mixed">
+<td>36</td>
+<td><b><mark>Ağ</mark> <mark>kablosu</mark> hasarlı</b><p><mark>Bilgisayarım</mark> sorunsuz çalışıyor ancak <mark>ağ</mark> <mark>kablosunun</mark> ucu kırılmış. <mark>Kablonun</mark> değiştirilmesini rica ederim.</p></td>
+<td>Tuna Bilir</td>
+<td><div class="decision"><i class="mark good">✓</i><span>Tuna Bilir, doğru</span></div><p>Tutan kelimeler: Tuna Bilir (Ağ, kablosu), Derya Su (Bilgisayarım).</p></td>
+<td><div class="decision"><i class="mark good">✓</i><span>Tuna Bilir, doğru</span></div><p>“Ağ bağlantısı ve kablo sorunları Tuna Bilir&#x27;in sorumluluk alanındadır.”</p></td>
+</tr>
+<tr id="talep-37" data-tags="unclear">
+<td>37</td>
+<td><b>Destek talebi</b><p>Bir konuda desteğinize ihtiyacım var. Uygun olduğunuzda dönüş yapılmasını rica ederim.</p></td>
+<td>İnsana kalmalı</td>
+<td><div class="decision"><i class="mark good">✓</i><span>İnsana bıraktı, doğru</span></div><p>Listelerdeki hiçbir kelime geçmiyor.</p></td>
+<td><div class="decision"><i class="mark good">✓</i><span>İnsana bıraktı, doğru</span></div><p>“Talep içeriği belirsiz ve ne istendiği anlaşılamıyor.”</p></td>
+</tr>
+<tr id="talep-38" data-tags="unclear">
+<td>38</td>
+<td><b>Acil</b><p>Konu acildir. En kısa sürede benimle iletişime geçilmesini rica ederim.</p></td>
+<td>İnsana kalmalı</td>
+<td><div class="decision"><i class="mark good">✓</i><span>İnsana bıraktı, doğru</span></div><p>Listelerdeki hiçbir kelime geçmiyor.</p></td>
+<td><div class="decision"><i class="mark good">✓</i><span>İnsana bıraktı, doğru</span></div><p>“Talebin içeriği belirsiz ve ne istendiği anlaşılamıyor.”</p></td>
+</tr>
+<tr id="talep-39" data-tags="unclear">
+<td>39</td>
+<td><b>Önceki talebim hakkında</b><p>Geçen hafta ilettiğim talebin son durumu hakkında bilgi verilmesini rica ederim.</p></td>
+<td>İnsana kalmalı</td>
+<td><div class="decision"><i class="mark good">✓</i><span>İnsana bıraktı, doğru</span></div><p>Listelerdeki hiçbir kelime geçmiyor.</p></td>
+<td><div class="decision"><i class="mark good">✓</i><span>İnsana bıraktı, doğru</span></div><p>“Talep içeriği net bir teknik sorun veya işlem içermemektedir.”</p></td>
+</tr>
+<tr id="talep-40" data-tags="unclear">
+<td>40</td>
+<td><b>Aynı sorun devam ediyor</b><p>Daha önce bildirdiğim sorun devam ediyor. Yeniden incelenmesini rica ederim.</p></td>
+<td>İnsana kalmalı</td>
+<td><div class="decision"><i class="mark good">✓</i><span>İnsana bıraktı, doğru</span></div><p>Listelerdeki hiçbir kelime geçmiyor.</p></td>
+<td><div class="decision"><i class="mark good">✓</i><span>İnsana bıraktı, doğru</span></div><p>“Talebin içeriği net bir sorun veya işlem içermiyor.”</p></td>
+</tr>
+<tr id="talep-41" data-tags="unclear">
+<td>41</td>
+<td><b>Teşekkür</b><p>Bildirdiğim sorun çözüldü, ilginiz için teşekkür ederim.</p></td>
+<td>İnsana kalmalı</td>
+<td><div class="decision"><i class="mark good">✓</i><span>İnsana bıraktı, doğru</span></div><p>Listelerdeki hiçbir kelime geçmiyor.</p></td>
+<td><div class="decision"><i class="mark good">✓</i><span>İnsana bıraktı, doğru</span></div><p>“Sorun zaten çözülmüş.”</p></td>
+</tr>
+<tr id="talep-42" data-tags="different unclear">
+<td>42</td>
+<td><b><mark>Şifre</mark> talebi kapatılabilir</b><p><mark>Şifremle</mark> ilgili sorun çözüldü. Talebin kapatılmasını rica ederim.</p></td>
+<td>İnsana kalmalı</td>
+<td><div class="decision"><i class="mark wrong">✕</i><span>Ece Yalın, yanlış kişi</span></div><p>Tutan kelimeler: Ece Yalın (Şifre).</p></td>
+<td><div class="decision"><i class="mark good">✓</i><span>İnsana bıraktı, doğru</span></div><p>“Sorun zaten çözülmüş.”</p></td>
+</tr>
+<tr id="talep-43" data-tags="different unclear">
+<td>43</td>
+<td><b>Ayrıntılar iletildi</b><p>Konunun ayrıntılarını e-<mark>posta</mark> ile ilettim. Dönüşünüzü bekliyorum.</p></td>
+<td>İnsana kalmalı</td>
+<td><div class="decision"><i class="mark wrong">✕</i><span>Kaan Duru, yanlış kişi</span></div><p>Tutan kelimeler: Kaan Duru (posta).</p></td>
+<td><div class="decision"><i class="mark good">✓</i><span>İnsana bıraktı, doğru</span></div><p>“Talep içeriği belirsiz ve ne istendiği anlaşılamıyor.”</p></td>
+</tr>
+<tr id="talep-44" data-tags="unclear">
+<td>44</td>
+<td><b>Görüşme talebi</b><p>Birimimizin gelecek yılki ihtiyaçlarını konuşmak üzere ekibinizle görüşmek istiyoruz. Uygun bir zaman bildirilmesini rica ederim.</p></td>
+<td>İnsana kalmalı</td>
+<td><div class="decision"><i class="mark good">✓</i><span>İnsana bıraktı, doğru</span></div><p>Listelerdeki hiçbir kelime geçmiyor.</p></td>
+<td><div class="decision"><i class="mark good">✓</i><span>İnsana bıraktı, doğru</span></div><p>“Talep listedeki kimsenin sorumluluk alanına girmiyor.”</p></td>
+</tr>
+<tr id="talep-45" data-tags="unclear">
+<td>45</td>
+<td><b>Ekteki görsel hakkında</b><p>Karşılaştığım durumun görselini ekte paylaşıyorum. İncelenmesini rica ederim.</p></td>
+<td>İnsana kalmalı</td>
+<td><div class="decision"><i class="mark good">✓</i><span>İnsana bıraktı, doğru</span></div><p>Listelerdeki hiçbir kelime geçmiyor.</p></td>
+<td><div class="decision"><i class="mark good">✓</i><span>İnsana bıraktı, doğru</span></div><p>“Talebin içeriği belirsiz ve ne istendiği anlaşılamıyor.”</p></td>
+</tr>
+<tr id="talep-46" data-tags="unclear">
+<td>46</td>
+<td><b>Talep süreleri hakkında bilgi</b><p>Taleplerin ortalama ne kadar sürede sonuçlandığı konusunda bilgi verilmesini rica ederim.</p></td>
+<td>İnsana kalmalı</td>
+<td><div class="decision"><i class="mark good">✓</i><span>İnsana bıraktı, doğru</span></div><p>Listelerdeki hiçbir kelime geçmiyor.</p></td>
+<td><div class="decision"><i class="mark good">✓</i><span>İnsana bıraktı, doğru</span></div><p>“Talep içeriği listedeki kimsenin sorumluluk alanına girmiyor.”</p></td>
+</tr>
+<tr id="talep-47" data-tags="unclear">
+<td>47</td>
+<td><b>Klima arızası</b><p>Çalışma odamızdaki klima soğutmuyor. Kontrol edilmesini rica ederim.</p></td>
+<td>İnsana kalmalı</td>
+<td><div class="decision"><i class="mark good">✓</i><span>İnsana bıraktı, doğru</span></div><p>Listelerdeki hiçbir kelime geçmiyor.</p></td>
+<td><div class="decision"><i class="mark good">✓</i><span>İnsana bıraktı, doğru</span></div><p>“Klima arızası listedeki kimsenin sorumluluk alanında değildir.”</p></td>
+</tr>
+<tr id="talep-48" data-tags="unclear">
+<td>48</td>
+<td><b>Yanlışlıkla açılan talep</b><p>Bu talebi yanlışlıkla açtım. İşlem yapılmadan iptal edilmesini rica ederim.</p></td>
+<td>İnsana kalmalı</td>
+<td><div class="decision"><i class="mark good">✓</i><span>İnsana bıraktı, doğru</span></div><p>Listelerdeki hiçbir kelime geçmiyor.</p></td>
+<td><div class="decision"><i class="mark good">✓</i><span>İnsana bıraktı, doğru</span></div><p>“Sorun zaten çözülmüş veya işlem gerektirmeyen bir durum.”</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="limits">
+<h2>Bu sonuç neyi göstermiyor?</h2>
+<ul>
+<li>Talepler, kişiler ve görevleri uydurma. Gerçek taleplerde hata yapacaktır.</li>
+<li>Gerçek başarıyı görmek için kime gittiği bilinen eski taleplerle aynı deneme tekrarlanmalı.</li>
+<li>Modelin yazdığı neden kontrolü kolaylaştırır ama doğru olduğunu kanıtlamaz.</li>
+<li>Bot listede olmayan bir ismi kabul etmez. Modelin cevabı okunamazsa talep insana kalır.</li>
+</ul>
+</section>
+</main>
+<script>
+const buttons = document.querySelectorAll(".filters button");
+const rows = document.querySelectorAll("tbody tr");
+function show(filter) {
+  buttons.forEach(button => button.setAttribute("aria-pressed", button.dataset.filter === filter));
+  rows.forEach(row => { row.hidden = filter !== "all" && !row.dataset.tags.split(" ").includes(filter); });
+}
+buttons.forEach(button => button.addEventListener("click", () => show(button.dataset.filter)));
+document.querySelectorAll("a.mark").forEach(mark => mark.addEventListener("click", () => show("all")));
+</script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talep yönlendirme karşılaştırması</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #17212b;
+  --soft: #55616d;
+  --line: #d9dfe5;
+  --page: #eef1f4;
+  --sheet: #ffffff;
+  --marker: #ffe48a;
+  --good: #0aac23;
+  --human: #fbb315;
+  --wrong: #dc3c3d;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.55 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+main { max-width: 1120px; margin: 0 auto; padding: 48px 24px 72px; }
+h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 14px; max-width: 21ch; text-wrap: balance; }
+h2 { font-size: 24px; line-height: 1.25; letter-spacing: -0.01em; margin: 0 0 6px; }
+p { margin: 0; }
+section { margin-top: 56px; }
+.lead { font-size: 18px; color: var(--soft); max-width: 62ch; }
+.hint { color: var(--soft); max-width: 68ch; margin-bottom: 20px; }
+
+.scores { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-top: 32px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.score { background: var(--sheet); padding: 24px 28px; }
+.score b { display: block; font-size: 64px; line-height: 1; letter-spacing: -0.04em; font-weight: 650; }
+.score b small { font-size: 24px; letter-spacing: 0; font-weight: 400; color: var(--soft); }
+.score span { display: block; font-weight: 600; margin-bottom: 10px; }
+.score em { display: block; font-style: normal; color: var(--soft); margin-top: 10px; }
+
+.board { background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; padding: 24px 28px; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-bottom: 20px; font-size: 14px; }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.grid { display: grid; grid-template-columns: 150px 1fr 1fr; gap: 18px 28px; align-items: center; }
+.grid .head { font-weight: 600; }
+.grid .kind { font-size: 14px; line-height: 1.35; }
+.grid .kind b { display: block; font-size: 15px; }
+.grid .kind span { color: var(--soft); }
+.cells { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.cells strong { margin-left: 8px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mark { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 24px; height: 24px; border-radius: 5px; font-size: 14px; font-weight: 700; line-height: 1; text-decoration: none; }
+.mark.good { background: var(--good); color: #fff; }
+.mark.human { background: var(--human); color: #0b0b0b; }
+.mark.wrong { background: var(--wrong); color: #fff; }
+a.mark:hover, a.mark:focus-visible { outline: 3px solid var(--ink); outline-offset: 1px; }
+
+.case { background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; margin-top: 16px; overflow: hidden; }
+.ticket { padding: 22px 28px; border-bottom: 1px solid var(--line); }
+.ticket h3 { margin: 0 0 4px; font-size: 19px; }
+.ticket p { max-width: 75ch; }
+.ticket mark, td mark { background: var(--marker); color: inherit; border-radius: 3px; padding: 0 3px; }
+.answers { display: grid; grid-template-columns: 1fr 1fr; }
+.answer { padding: 18px 28px 22px; }
+.answer + .answer { border-left: 1px solid var(--line); }
+.answer h4 { margin: 0 0 6px; font-size: 14px; font-weight: 600; color: var(--soft); }
+.decision { display: flex; align-items: center; gap: 10px; font-weight: 650; margin-top: 10px; }
+
+.ways { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; }
+.way { background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; padding: 22px 28px; }
+.way h3 { margin: 0 0 8px; font-size: 18px; }
+.way ol { margin: 0; padding-left: 20px; }
+.way li + li { margin-top: 6px; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.filters button { font: inherit; font-size: 14px; padding: 7px 14px; border: 1px solid #b7c0c9; border-radius: 6px; background: var(--sheet); color: var(--ink); cursor: pointer; }
+.filters button:hover { border-color: var(--ink); }
+.filters button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.filters button:focus-visible { outline: 3px solid #5b9bd5; outline-offset: 2px; }
+.scroll { overflow-x: auto; background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; }
+table { width: 100%; min-width: 860px; border-collapse: collapse; font-size: 15px; }
+th { text-align: left; font-size: 14px; background: #f6f8fa; }
+th, td { padding: 14px 16px; vertical-align: top; border-bottom: 1px solid var(--line); }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:target td { background: #eaf3fc; }
+td:first-child { color: var(--soft); font-variant-numeric: tabular-nums; }
+td p { color: var(--soft); margin-top: 3px; }
+td .decision { margin: 0; }
+td:nth-child(2) { width: 34%; }
+td:nth-child(3) { white-space: nowrap; }
+
+.limits { border-left: 4px solid var(--ink); padding-left: 24px; }
+.limits ul { margin: 12px 0 0; padding-left: 20px; max-width: 72ch; }
+.limits li + li { margin-top: 8px; }
+
+@media (max-width: 760px) {
+  main { padding: 28px 16px 48px; }
+  section { margin-top: 40px; }
+  .scores, .ways, .answers, .grid { grid-template-columns: 1fr; }
+  .grid .head { display: none; }
+  .grid { gap: 10px; }
+  .grid .kind { margin-top: 12px; }
+  .cells[data-name]::before { content: attr(data-name); flex-basis: 100%; font-size: 14px; color: var(--soft); }
+  .answer + .answer { border-left: 0; border-top: 1px solid var(--line); }
+  .score b { font-size: 48px; }
+}
+@media print {
+  body { background: #fff; }
+  main { max-width: none; padding: 0; }
+  .filters { display: none; }
+  .case, .way, tr { break-inside: avoid; }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>$title</h1>
+<p class="lead">Aynı $total deneme talebini iki yönteme de verdik. Doğru karar, talebi doğru kişiye göndermek ya da ne istendiği belli değilse insana bırakmak demek.</p>
+<div class="scores">
+<div class="score"><span>Kelime eşleştirme</span><b>$baseline_correct <small>/ $total doğru</small></b><em>$baseline_rest</em></div>
+<div class="score"><span>Yapay zekâ (Gemma)</span><b>$model_correct <small>/ $total doğru</small></b><em>$model_rest</em></div>
+</div>
+</header>
+
+<section>
+<h2>$board_title</h2>
+<p class="hint">Her kare bir talep. Üstüne tıklayınca aşağıdaki listede o talebe gider.</p>
+<div class="board">
+<div class="legend">
+<span><i class="mark good">✓</i> Doğru karar</span>
+<span><i class="mark human">–</i> Karar veremedi, insana kaldı</span>
+<span><i class="mark wrong">✕</i> Yanlış kişiye gitti</span>
+</div>
+<div class="grid">
+<div class="head">Talep türü</div><div class="head">Kelime eşleştirme</div><div class="head">Yapay zekâ</div>
+$board
+</div>
+</div>
+</section>
+
+<section>
+<h2>Aynı talebe iki yöntem ne dedi?</h2>
+<p class="hint">Sarı işaretli yerler, kelime eşleştirmenin talepte tanıdığı kelimeler. Gerisini görmüyor. Yapay zekânın yazdığı neden, modelin kendi cümlesi.</p>
+$cases
+</section>
+
+<section>
+<h2>Nasıl karar veriyorlar?</h2>
+<div class="ways">
+<div class="way"><h3>Kelime eşleştirme</h3><ol>
+<li>Her kişinin bir kelime listesi var: şifre, klasör, lisans gibi.</li>
+<li>Talepte kimin kelimesi daha çok geçiyorsa ona gönderir.</li>
+<li>Kelime geçmiyorsa ya da eşitlik varsa insana bırakır.</li>
+</ol></div>
+<div class="way"><h3>Yapay zekâ</h3><ol>
+<li>Kimin hangi işe baktığını ve talebin tamamını okur.</li>
+<li>Asıl isteği bulur, bir kişi seçer ve nedenini yazar.</li>
+<li>İstek belli değilse ya da iş kimsenin değilse insana bırakır.</li>
+</ol></div>
+</div>
+<p class="hint" style="margin-top:16px">Model ($model_name) aynı bilgisayarın içinde çalışır, talep metni dışarı çıkmaz. Bir talebe ortanca $seconds saniyede karar verdi. İlk talep, model belleğe yüklenirken $first_seconds saniye sürdü.</p>
+</section>
+
+<section>
+<h2>Bütün talepler</h2>
+<p class="hint">Kararları tek tek kontrol etmek için.</p>
+<div class="filters" role="group" aria-label="Talepleri süz">$filters</div>
+<div class="scroll">
+<table>
+<thead><tr><th>No</th><th>Talep</th><th>Doğrusu</th><th>Kelime eşleştirme</th><th>Yapay zekâ</th></tr></thead>
+<tbody>
+$rows
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="limits">
+<h2>Bu sonuç neyi göstermiyor?</h2>
+<ul>
+$limits
+</ul>
+</section>
+</main>
+<script>
+const buttons = document.querySelectorAll(".filters button");
+const rows = document.querySelectorAll("tbody tr");
+function show(filter) {
+  buttons.forEach(button => button.setAttribute("aria-pressed", button.dataset.filter === filter));
+  rows.forEach(row => { row.hidden = filter !== "all" && !row.dataset.tags.split(" ").includes(filter); });
+}
+buttons.forEach(button => button.addEventListener("click", () => show(button.dataset.filter)));
+document.querySelectorAll("a.mark").forEach(mark => mark.addEventListener("click", () => show("all")));
+</script>
+</body>
+</html>

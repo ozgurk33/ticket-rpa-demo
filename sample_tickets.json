@@ -1,0 +1,242 @@
+[
+  {
+    "number": 1001,
+    "date": "21.12.2026 08:42",
+    "requester": "Burak Tan",
+    "priority": "Yüksek",
+    "subject": "Kullanıcı hesabımın kilidinin açılması",
+    "text": "Şifremi art arda hatalı girdiğim için kullanıcı hesabım kilitlendi ve bilgisayarımda oturum açamıyorum. Hesap kilidinin açılmasını rica ederim."
+  },
+  {
+    "number": 1002,
+    "date": "21.12.2026 09:05",
+    "requester": "Zeynep Kurt",
+    "priority": "Normal",
+    "subject": "E-posta kotasının artırılması",
+    "text": "E-posta kutumun dolduğuna dair uyarı alıyorum ve yeni ileti gelmiyor. Eski iletilerimi arşivledim ancak yer açılmadı. Kotamın artırılmasını rica ederim."
+  },
+  {
+    "number": 1003,
+    "date": "21.12.2026 09:30",
+    "requester": "Onat Şen",
+    "priority": "Yüksek",
+    "subject": "E-posta şifresinin sıfırlanması",
+    "text": "Bu sabah e-postama giriş yaparken şifremin süresinin dolduğu uyarısını aldım, birkaç denemeden sonra hesabım kilitlendi. Şifremin sıfırlanmasını rica ederim."
+  },
+  {
+    "number": 1004,
+    "date": "21.12.2026 10:15",
+    "requester": "İrem Aydın",
+    "priority": "Normal",
+    "subject": "Ortak klasöre erişim yetkisi",
+    "text": "Geçen hafta ekibe katıldım ancak ekibin ortak klasörünü açmak istediğimde erişim engellendi uyarısı alıyorum. Okuma ve yazma yetkisi tanımlanmasını rica ederim."
+  },
+  {
+    "number": 1005,
+    "date": "21.12.2026 11:20",
+    "requester": "Cem Polat",
+    "priority": "Yüksek",
+    "subject": "Çizim programında lisans hatası",
+    "text": "Çizim programı açılırken lisans bulunamadı hatası veriyor ve kapanıyor. Programı yeniden başlattım, sonuç değişmedi. Bugün teslim etmem gereken bir çalışma olduğu için öncelik verilmesini rica ederim."
+  },
+  {
+    "number": 1006,
+    "date": "21.12.2026 13:40",
+    "requester": "Gizem Uslu",
+    "priority": "Normal",
+    "subject": "Birimler arası dosya aktarımı tamamlanmıyor",
+    "text": "Hazırladığım dosyayı diğer birime aktarırken işlem yarıda kesiliyor. İki farklı dosyayla denedim, aynı durumla karşılaştım. Kontrol edilmesini rica ederim."
+  },
+  {
+    "number": 1007,
+    "date": "21.12.2026 15:10",
+    "requester": "Tolga Er",
+    "priority": "Normal",
+    "subject": "Destek talebi",
+    "text": "Sabahtan beri sorun yaşıyorum ve işime devam edemiyorum. Konuyla ilgili dönüş yapılmasını rica ederim."
+  },
+  {
+    "number": 1008,
+    "date": "22.12.2026 08:50",
+    "requester": "Melis Koç",
+    "priority": "Normal",
+    "subject": "Yeni personel için hesap açılması",
+    "text": "Pazartesi günü ekibimizde göreve başlayacak yeni arkadaşımız için kullanıcı hesabı ve e-posta adresi açılmasını rica ederim."
+  },
+  {
+    "number": 1009,
+    "date": "22.12.2026 09:25",
+    "requester": "Ahmet Işık",
+    "priority": "Normal",
+    "subject": "PDF düzenleme programı kurulumu",
+    "text": "Doküman incelemelerinde kullanmak üzere PDF düzenleme programının kurulmasını rica ederim. Kurulumu kendim denediğimde yönetici şifresi istendi."
+  },
+  {
+    "number": 1010,
+    "date": "22.12.2026 10:05",
+    "requester": "Pelin Acar",
+    "priority": "Yüksek",
+    "subject": "Bilgisayar açılmıyor",
+    "text": "Güç tuşuna bastığımda bilgisayarın ışığı yanıyor ancak ekrana görüntü gelmiyor. Farklı bir priz denedim, sonuç değişmedi. İncelenmesini rica ederim."
+  },
+  {
+    "number": 1011,
+    "date": "22.12.2026 11:30",
+    "requester": "Emre Yurt",
+    "priority": "Normal",
+    "subject": "USB bellek kullanılamıyor",
+    "text": "USB belleği taktığımda aygıtın engellendiğine dair uyarı çıkıyor. İçindeki sunum dosyasını bugün bilgisayarıma almam gerekiyor. Destek verilmesini rica ederim."
+  },
+  {
+    "number": 1012,
+    "date": "22.12.2026 14:00",
+    "requester": "Sude Bal",
+    "priority": "Yüksek",
+    "subject": "Yeni çalışma yerimde ağ bağlantısı yok",
+    "text": "Dün çalışma yerim değişti. Yeni masamda bilgisayarım ağa bağlanmıyor, ağ kablosu takılı olduğu hâlde bağlantı yok uyarısı görünüyor. Kontrol edilmesini rica ederim."
+  },
+  {
+    "number": 1013,
+    "date": "23.12.2026 08:35",
+    "requester": "Kerem Öz",
+    "priority": "Düşük",
+    "subject": "İkinci monitör talebi",
+    "text": "Çizimleri yan yana incelemem gerektiği için ikinci bir monitöre ihtiyaç duyuyorum. Uygunsa temin edilmesini rica ederim."
+  },
+  {
+    "number": 1014,
+    "date": "23.12.2026 09:45",
+    "requester": "Nil Doğan",
+    "priority": "Normal",
+    "subject": "Toplantı davetleri takvime düşmüyor",
+    "text": "Son iki gündür bana gönderilen toplantı davetleri takvimimde görünmüyor. Davetler e-posta olarak geliyor ancak takvime eklenmiyor. İncelenmesini rica ederim."
+  },
+  {
+    "number": 1015,
+    "date": "23.12.2026 10:20",
+    "requester": "Barış Ünal",
+    "priority": "Yüksek",
+    "subject": "Bilgisayar sık sık donuyor",
+    "text": "Büyük çizim dosyalarını açtığımda bilgisayar donuyor ve yeniden başlatmam gerekiyor. Durum günde üç dört kez tekrarlanıyor. İncelenmesini rica ederim."
+  },
+  {
+    "number": 1016,
+    "date": "23.12.2026 11:55",
+    "requester": "Aslı Kaya",
+    "priority": "Normal",
+    "subject": "Disk doluluk uyarısı",
+    "text": "Bilgisayarımda disk alanının dolduğuna dair uyarı alıyorum ve dosya kaydedemiyorum. Uygun bir çözüm sağlanmasını rica ederim."
+  },
+  {
+    "number": 1017,
+    "date": "23.12.2026 14:30",
+    "requester": "Umut Çelik",
+    "priority": "Normal",
+    "subject": "Şifre değişikliği sonrası e-posta sorunu",
+    "text": "Dün şifremi değiştirdim. O günden beri e-posta programı eski şifremi istiyor, yenisini kabul etmiyor. Kontrol edilmesini rica ederim."
+  },
+  {
+    "number": 1018,
+    "date": "24.12.2026 08:40",
+    "requester": "Elif Sarı",
+    "priority": "Normal",
+    "subject": "Birim değişikliği nedeniyle klasör yetkileri",
+    "text": "1 Ocak itibarıyla başka bir birimde çalışacağım. Eski birimimin ortak klasörlerine erişimimin kapatılmasını, yeni birimimin klasörleri için yetki verilmesini rica ederim."
+  },
+  {
+    "number": 1019,
+    "date": "24.12.2026 10:10",
+    "requester": "Deniz Arı",
+    "priority": "Düşük",
+    "subject": "Klavye değişimi",
+    "text": "Klavyemin bazı tuşları basmıyor, temizledim ancak düzelmedi. Yenisiyle değiştirilmesini rica ederim."
+  },
+  {
+    "number": 1020,
+    "date": "24.12.2026 11:35",
+    "requester": "Yiğit Kara",
+    "priority": "Düşük",
+    "subject": "Önceki görüşme hakkında",
+    "text": "Dün telefonda görüştüğümüz konuyla ilgili bir gelişme olup olmadığını öğrenmek istiyorum. Bilgi verilmesini rica ederim."
+  },
+  {
+    "number": 1021,
+    "date": "24.12.2026 13:20",
+    "requester": "Hakan Tunç",
+    "priority": "Normal",
+    "subject": "Kulaklıktan ses gelmiyor",
+    "text": "Görüntülü görüşmelerde karşı tarafın sesini duyamıyorum. Aynı kulaklık başka bir bilgisayarda çalışıyor. Kontrol edilmesini rica ederim."
+  },
+  {
+    "number": 1022,
+    "date": "24.12.2026 14:05",
+    "requester": "Sevgi Alp",
+    "priority": "Normal",
+    "subject": "Program güncellemesi tamamlanamıyor",
+    "text": "Kullandığım program her açılışta güncelleme istiyor. Güncellemeyi başlattığımda yetkiniz yok uyarısı alıyorum. Güncellemenin yapılmasını rica ederim."
+  },
+  {
+    "number": 1023,
+    "date": "25.12.2026 09:15",
+    "requester": "Murat Eren",
+    "priority": "Düşük",
+    "subject": "Dağıtım listesine kişi eklenmesi",
+    "text": "Ekibimize yeni katılan arkadaşımızın e-posta dağıtım listemize eklenmesini rica ederim. Ekip duyuruları kendisine ulaşmıyor."
+  },
+  {
+    "number": 1024,
+    "date": "25.12.2026 10:40",
+    "requester": "Canan Ateş",
+    "priority": "Normal",
+    "subject": "Ayrılan stajyerin hesabının kapatılması",
+    "text": "Stajı biten arkadaşımız geçen hafta ayrıldı. Kullanıcı hesabının kapatılmasını rica ederim."
+  },
+  {
+    "number": 1025,
+    "date": "25.12.2026 15:30",
+    "requester": "Levent Kılıç",
+    "priority": "Normal",
+    "subject": "Monitörde görüntü kesiliyor",
+    "text": "Monitörüm gün içinde birkaç kez kararıyor ve birkaç saniye sonra geri geliyor. İncelenmesini rica ederim."
+  },
+  {
+    "number": 1026,
+    "date": "28.12.2026 08:45",
+    "requester": "Buse Tekin",
+    "priority": "Normal",
+    "subject": "Büyük boyutlu dosyanın aktarılması",
+    "text": "Boyutu nedeniyle e-posta ile gönderemediğim bir dosyayı diğer birime aktarmam gerekiyor. Kullanabileceğim yöntem konusunda destek verilmesini rica ederim."
+  },
+  {
+    "number": 1027,
+    "date": "28.12.2026 09:50",
+    "requester": "Selim Avcı",
+    "priority": "Yüksek",
+    "subject": "Acil destek ihtiyacı",
+    "text": "Acil bir konuda desteğinize ihtiyacım var. Müsait olduğunuzda dahili numaramdan aranmayı rica ederim."
+  },
+  {
+    "number": 1028,
+    "date": "28.12.2026 11:10",
+    "requester": "Esra Bulut",
+    "priority": "Normal",
+    "subject": "Ortak klasördeki bir bölüm görünmüyor",
+    "text": "Ekibin ortak klasöründeki raporlar bölümünü geçen haftaya kadar görebiliyordum, artık listede çıkmıyor. Kontrol edilmesini rica ederim."
+  },
+  {
+    "number": 1029,
+    "date": "28.12.2026 14:25",
+    "requester": "Koray Şahin",
+    "priority": "Düşük",
+    "subject": "E-posta imzasında unvan değişikliği",
+    "text": "Unvanım bu ay değişti ancak gönderdiğim e-postaların imzasında eski unvanım görünüyor. Düzeltilmesini rica ederim."
+  },
+  {
+    "number": 1030,
+    "date": "29.12.2026 08:55",
+    "requester": "Yasemin Gül",
+    "priority": "Yüksek",
+    "subject": "Sisteme giriş yapılamıyor",
+    "text": "Bilgilerimi doğru yazdığımdan emin olduğum hâlde sisteme giriş yapamıyorum. Dünden beri aynı uyarıyı alıyorum. Kontrol edilmesini rica ederim."
+  }
+]

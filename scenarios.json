@@ -1,0 +1,290 @@
+[
+  {
+    "type": "clear",
+    "subject": "Şifre sıfırlama talebi",
+    "text": "İzin dönüşü bilgisayar şifremi hatırlayamadım. Şifremin sıfırlanmasını rica ederim.",
+    "expected": "Ece Yalın"
+  },
+  {
+    "type": "clear",
+    "subject": "Hesap kilidinin kaldırılması",
+    "text": "Kullanıcı hesabım kilitlendi, oturum açamıyorum. Kilidin kaldırılmasını rica ederim.",
+    "expected": "Ece Yalın"
+  },
+  {
+    "type": "clear",
+    "subject": "E-posta alınamıyor",
+    "text": "Dünden beri e-posta alamıyorum, gönderim yapabiliyorum. Kontrol edilmesini rica ederim.",
+    "expected": "Kaan Duru"
+  },
+  {
+    "type": "clear",
+    "subject": "Takvim paylaşımı",
+    "text": "Takvimimi ekip arkadaşlarımla paylaşmak istiyorum ancak paylaşma seçeneği görünmüyor. Destek verilmesini rica ederim.",
+    "expected": "Kaan Duru"
+  },
+  {
+    "type": "clear",
+    "subject": "Arşiv klasörü için yetki",
+    "text": "Arşiv klasörü için okuma yetkisi tanımlanmasını rica ederim.",
+    "expected": "Selin Ak"
+  },
+  {
+    "type": "clear",
+    "subject": "Klasör erişiminin kaldırılması",
+    "text": "Projeden ayrılan iki arkadaşımızın ortak klasöre erişiminin kaldırılmasını rica ederim.",
+    "expected": "Selin Ak"
+  },
+  {
+    "type": "clear",
+    "subject": "Lisans yenileme talebi",
+    "text": "Kullandığım hesaplama programının lisansı ay sonunda bitiyor. Yenilenmesini rica ederim.",
+    "expected": "Mert Ovalı"
+  },
+  {
+    "type": "clear",
+    "subject": "Program kurulumu",
+    "text": "Tablo karşılaştırma programının bilgisayarıma kurulmasını rica ederim.",
+    "expected": "Mert Ovalı"
+  },
+  {
+    "type": "clear",
+    "subject": "Fare arızası",
+    "text": "Faremin sol tuşu çalışmıyor. Yenisiyle değiştirilmesini rica ederim.",
+    "expected": "Derya Su"
+  },
+  {
+    "type": "clear",
+    "subject": "Monitör arızası",
+    "text": "Monitörümün ekranında kalıcı çizgiler oluştu. İncelenmesini rica ederim.",
+    "expected": "Derya Su"
+  },
+  {
+    "type": "clear",
+    "subject": "Ağ bağlantısı kopuyor",
+    "text": "Gün içinde ağ bağlantım sık sık kopuyor ve kendiliğinden geri geliyor. Kontrol edilmesini rica ederim.",
+    "expected": "Tuna Bilir"
+  },
+  {
+    "type": "clear",
+    "subject": "Dosya aktarım hatası",
+    "text": "Diğer birime dosya aktarırken aktarım başarısız uyarısı alıyorum. Destek verilmesini rica ederim.",
+    "expected": "Tuna Bilir"
+  },
+  {
+    "type": "indirect",
+    "subject": "Giriş bilgilerim kabul edilmiyor",
+    "text": "Tatilden önce belirlediğim bilgiyi hatırlamıyorum, denemelerimin hepsi hatalı görünüyor. Yenisini belirleyebilmem için destek verilmesini rica ederim.",
+    "expected": "Ece Yalın"
+  },
+  {
+    "type": "indirect",
+    "subject": "Yeni çalışma arkadaşımızın tanımlanması",
+    "text": "Önümüzdeki hafta göreve başlayacak arkadaşımızın sistemlere girebilmesi için gerekli tanımların yapılmasını rica ederim.",
+    "expected": "Ece Yalın"
+  },
+  {
+    "type": "indirect",
+    "subject": "İletilerim karşı tarafa ulaşmıyor",
+    "text": "Gönderdiğim iletiler karşı tarafın gelen kutusunda görünmüyor, bende ise gönderilmiş olarak duruyor. Kontrol edilmesini rica ederim.",
+    "expected": "Kaan Duru"
+  },
+  {
+    "type": "indirect",
+    "subject": "Görüşme saatleri yanlış görünüyor",
+    "text": "Planladığım görüşmeler katılımcılarda iki saat ileri görünüyor. Düzeltilmesini rica ederim.",
+    "expected": "Kaan Duru"
+  },
+  {
+    "type": "indirect",
+    "subject": "Proje belgelerini göremiyorum",
+    "text": "Ekip arkadaşlarımın açabildiği ortak proje belgelerini ben göremiyorum. Aynı belgeleri görebilmem için düzenleme yapılmasını rica ederim.",
+    "expected": "Selin Ak"
+  },
+  {
+    "type": "indirect",
+    "subject": "Eski birimimin belgeleri hâlâ açık",
+    "text": "İki hafta önce başka bir birime geçtim ancak eski birimimin ortak belgelerini hâlâ açabiliyorum. Bunun kapatılmasını rica ederim.",
+    "expected": "Selin Ak"
+  },
+  {
+    "type": "indirect",
+    "subject": "Deneme süresi sona erdi",
+    "text": "Çizim yaptığım yazılım deneme süresinin bittiğini belirtiyor ve çalışmamı kaydetmiyor. Tam sürümün sağlanmasını rica ederim.",
+    "expected": "Mert Ovalı"
+  },
+  {
+    "type": "indirect",
+    "subject": "Tablo yazılımı kendiliğinden kapanıyor",
+    "text": "Büyük tabloları açtığımda yazılım uyarı vermeden kapanıyor. Diğer yazılımlarda sorun yaşamıyorum. İncelenmesini rica ederim.",
+    "expected": "Mert Ovalı"
+  },
+  {
+    "type": "indirect",
+    "subject": "Cihaz aşırı ısınıyor",
+    "text": "Masamdaki cihaz kısa sürede ısınıyor ve fanı sürekli yüksek sesle çalışıyor. İncelenmesini rica ederim.",
+    "expected": "Derya Su"
+  },
+  {
+    "type": "indirect",
+    "subject": "Karşı taraf sesimi duymuyor",
+    "text": "Görüntülü görüşmelerde sesim gitmiyor. Mikrofonu başka bir cihazda denedim, orada da çalışmadı. Değiştirilmesini rica ederim.",
+    "expected": "Derya Su"
+  },
+  {
+    "type": "indirect",
+    "subject": "Sunuculara ulaşamıyorum",
+    "text": "Masam taşındıktan sonra hiçbir sunucuya ulaşamıyorum, yan masadaki arkadaşımda sorun yok. Kontrol edilmesini rica ederim.",
+    "expected": "Tuna Bilir"
+  },
+  {
+    "type": "indirect",
+    "subject": "Rapor gönderimi yarıda kalıyor",
+    "text": "Hazırladığım büyük raporu diğer birimin alanına yüklerken işlem yüzde ellide duruyor. Kontrol edilmesini rica ederim.",
+    "expected": "Tuna Bilir"
+  },
+  {
+    "type": "mixed",
+    "subject": "E-posta şifresi unutuldu",
+    "text": "E-posta programı açılırken şifre istiyor, şifremi hatırlamıyorum. Sıfırlanmasını rica ederim.",
+    "expected": "Ece Yalın"
+  },
+  {
+    "type": "mixed",
+    "subject": "Program girişinde hesap kilitlendi",
+    "text": "Çizim programına girerken bilgilerimi birkaç kez hatalı yazdım ve kullanıcı hesabım kilitlendi. Açılmasını rica ederim.",
+    "expected": "Ece Yalın"
+  },
+  {
+    "type": "mixed",
+    "subject": "Yeni bilgisayarda e-posta kutusu boş",
+    "text": "Bilgisayarım yenilendi. Yeni bilgisayarda e-posta kutum boş görünüyor, eski iletilerimi göremiyorum. Kontrol edilmesini rica ederim.",
+    "expected": "Kaan Duru"
+  },
+  {
+    "type": "mixed",
+    "subject": "Toplantı odaları listelenmiyor",
+    "text": "Toplantı daveti hazırlarken oda seçme ekranı boş geliyor. Kontrol edilmesini rica ederim.",
+    "expected": "Kaan Duru"
+  },
+  {
+    "type": "mixed",
+    "subject": "Ağ klasöründe yetki uyarısı",
+    "text": "Ağ bağlantımda sorun yok ancak ortak klasörü açarken yetkiniz bulunmuyor uyarısı alıyorum. Düzenlenmesini rica ederim.",
+    "expected": "Selin Ak"
+  },
+  {
+    "type": "mixed",
+    "subject": "Program çıktılarını ortak klasöre kaydedemiyorum",
+    "text": "Programın çıktılarını ortak klasöre kaydetmek istediğimde kaydetme izniniz yok uyarısı alıyorum. İzin tanımlanmasını rica ederim.",
+    "expected": "Selin Ak"
+  },
+  {
+    "type": "mixed",
+    "subject": "Kurulum sırasında şifre isteniyor",
+    "text": "İhtiyaç duyduğum programı kurarken yönetici şifresi isteniyor. Kurulumun tarafınızca yapılmasını rica ederim.",
+    "expected": "Mert Ovalı"
+  },
+  {
+    "type": "mixed",
+    "subject": "E-posta programının lisansı sona erdi",
+    "text": "E-posta programı açılırken lisansın sona erdiği belirtiliyor. Lisansın yenilenmesini rica ederim.",
+    "expected": "Mert Ovalı"
+  },
+  {
+    "type": "mixed",
+    "subject": "USB klavye tanınmıyor",
+    "text": "USB klavyem çalışmıyor. Aynı girişe başka bir klavye taktığımda çalışıyor. Değiştirilmesini rica ederim.",
+    "expected": "Derya Su"
+  },
+  {
+    "type": "mixed",
+    "subject": "Toplantı odasındaki ekran açılmıyor",
+    "text": "Toplantı odasındaki büyük ekran bugün açılmadı, güç ışığı da yanmıyor. İncelenmesini rica ederim.",
+    "expected": "Derya Su"
+  },
+  {
+    "type": "mixed",
+    "subject": "Program çıktısının diğer birime aktarılması",
+    "text": "Programdan aldığım çıktıyı diğer birime aktarmam gerekiyor ancak aktarım başlamıyor. Destek verilmesini rica ederim.",
+    "expected": "Tuna Bilir"
+  },
+  {
+    "type": "mixed",
+    "subject": "Ağ kablosu hasarlı",
+    "text": "Bilgisayarım sorunsuz çalışıyor ancak ağ kablosunun ucu kırılmış. Kablonun değiştirilmesini rica ederim.",
+    "expected": "Tuna Bilir"
+  },
+  {
+    "type": "unclear",
+    "subject": "Destek talebi",
+    "text": "Bir konuda desteğinize ihtiyacım var. Uygun olduğunuzda dönüş yapılmasını rica ederim.",
+    "expected": ""
+  },
+  {
+    "type": "unclear",
+    "subject": "Acil",
+    "text": "Konu acildir. En kısa sürede benimle iletişime geçilmesini rica ederim.",
+    "expected": ""
+  },
+  {
+    "type": "unclear",
+    "subject": "Önceki talebim hakkında",
+    "text": "Geçen hafta ilettiğim talebin son durumu hakkında bilgi verilmesini rica ederim.",
+    "expected": ""
+  },
+  {
+    "type": "unclear",
+    "subject": "Aynı sorun devam ediyor",
+    "text": "Daha önce bildirdiğim sorun devam ediyor. Yeniden incelenmesini rica ederim.",
+    "expected": ""
+  },
+  {
+    "type": "unclear",
+    "subject": "Teşekkür",
+    "text": "Bildirdiğim sorun çözüldü, ilginiz için teşekkür ederim.",
+    "expected": ""
+  },
+  {
+    "type": "unclear",
+    "subject": "Şifre talebi kapatılabilir",
+    "text": "Şifremle ilgili sorun çözüldü. Talebin kapatılmasını rica ederim.",
+    "expected": ""
+  },
+  {
+    "type": "unclear",
+    "subject": "Ayrıntılar iletildi",
+    "text": "Konunun ayrıntılarını e-posta ile ilettim. Dönüşünüzü bekliyorum.",
+    "expected": ""
+  },
+  {
+    "type": "unclear",
+    "subject": "Görüşme talebi",
+    "text": "Birimimizin gelecek yılki ihtiyaçlarını konuşmak üzere ekibinizle görüşmek istiyoruz. Uygun bir zaman bildirilmesini rica ederim.",
+    "expected": ""
+  },
+  {
+    "type": "unclear",
+    "subject": "Ekteki görsel hakkında",
+    "text": "Karşılaştığım durumun görselini ekte paylaşıyorum. İncelenmesini rica ederim.",
+    "expected": ""
+  },
+  {
+    "type": "unclear",
+    "subject": "Talep süreleri hakkında bilgi",
+    "text": "Taleplerin ortalama ne kadar sürede sonuçlandığı konusunda bilgi verilmesini rica ederim.",
+    "expected": ""
+  },
+  {
+    "type": "unclear",
+    "subject": "Klima arızası",
+    "text": "Çalışma odamızdaki klima soğutmuyor. Kontrol edilmesini rica ederim.",
+    "expected": ""
+  },
+  {
+    "type": "unclear",
+    "subject": "Yanlışlıkla açılan talep",
+    "text": "Bu talebi yanlışlıkla açtım. İşlem yapılmadan iptal edilmesini rica ederim.",
+    "expected": ""
+  }
+]

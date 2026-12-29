@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Ece Yalın",
+    "expertise": "Hesap ve Şifre",
+    "responsibilities": "Kullanıcı hesabı açma ve kapatma, kilitlenen hesapları açma, unutulan şifreleri sıfırlama. Bilgisayar, mail ve program şifreleri dahildir.",
+    "keywords": ["şifre", "parola", "hesap/hesab", "kilit/kitlen", "oturum", "kullanıcı"]
+  },
+  {
+    "name": "Kaan Duru",
+    "expertise": "E-posta ve Takvim",
+    "responsibilities": "Mail gönderme ve alma sorunları, mail kotası, dağıtım listeleri, mail imzası, takvim ve toplantı davetleri.",
+    "keywords": ["mail", "posta", "kota", "takvim", "davet", "toplantı", "imza"]
+  },
+  {
+    "name": "Selin Ak",
+    "expertise": "Yetki ve Ortak Klasör",
+    "responsibilities": "Ortak klasörlere erişim yetkisi verme ve kaldırma, birim değişikliğinde klasör yetkilerinin düzenlenmesi.",
+    "keywords": ["yetki", "erişim", "klasör"]
+  },
+  {
+    "name": "Mert Ovalı",
+    "expertise": "Program ve Lisans",
+    "responsibilities": "Program kurulumu ve güncellemesi, lisans alma ve yenileme, programların hata vermesi ya da kapanması.",
+    "keywords": ["program", "uygulama", "lisans", "kurul/kurma", "güncelle", "sürüm"]
+  },
+  {
+    "name": "Derya Su",
+    "expertise": "Bilgisayar ve Donanım",
+    "responsibilities": "Bilgisayar arızaları, açılmama, yavaşlık, disk doluluğu, monitör, klavye, fare ve kulaklık. Yeni donanım talepleri.",
+    "keywords": ["bilgisayar", "laptop", "pc", "monitör", "ekran", "klavye", "fare", "kulakl", "disk", "donuyor/dondu", "yavaş"]
+  },
+  {
+    "name": "Tuna Bilir",
+    "expertise": "Ağ ve Dosya Aktarımı",
+    "responsibilities": "Ağ bağlantısı ve kablo sorunları, birimler arası dosya aktarımı, USB bellek kullanımı.",
+    "keywords": ["ağ/ağa/ağda/ağdan/ağı", "bağlan", "kablo", "usb", "bellek/belleğ", "aktar"]
+  }
+]
